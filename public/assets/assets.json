@@ -1,0 +1,17 @@
+{
+  "_hinweis": "Pfade relativ zu public/. null = prozedurale Platzhalter-Silhouette. Später z. B. \"assets/figuren/ilka/froh.webp\" eintragen.",
+  "figuren": {
+    "ilka":   {"name": "Ilka Torvane",    "rolle": "Kartografin",  "farbe": "#d9a441", "portraets": {"neutral": null, "froh": null, "besorgt": null, "entschlossen": null}, "spielfigur": null},
+    "bosco":  {"name": "Bosco Marlenz",   "rolle": "Funker",       "farbe": "#7fa7a3", "portraets": {"neutral": null, "froh": null, "besorgt": null, "entschlossen": null}, "spielfigur": null},
+    "quirl":  {"name": "Quirl",           "rolle": "Drohnenschwarm","farbe": "#9fd36b", "portraets": {"neutral": null, "froh": null, "besorgt": null, "entschlossen": null}, "spielfigur": null},
+    "odalys": {"name": "Dr. Odalys Fenn", "rolle": "Bordgärtnerin","farbe": "#c97a8f", "portraets": {"neutral": null, "froh": null, "besorgt": null, "entschlossen": null}, "spielfigur": null},
+    "dunmore":{"name": "Konsul Varek Dunmore", "rolle": "Helion-Kontor", "farbe": "#b9bfc9", "portraets": {"neutral": null, "froh": null, "besorgt": null, "entschlossen": null}, "spielfigur": null},
+    "stille": {"name": "die Stille",      "rolle": "?",            "farbe": "#5b6470", "portraets": {"neutral": null}, "spielfigur": null}
+  },
+  "sprecher_alias": {
+    "Ilka": "ilka", "Bosco": "bosco", "Quirl": "quirl", "Odalys": "odalys", "Dr. Fenn": "odalys",
+    "Konsul Dunmore": "dunmore", "Dunmore": "dunmore", "Unbekannt": "stille", "Stille": "stille"
+  },
+  "hintergruende": {"deck": null, "halle": null, "turmspitze": null, "menue": null},
+  "musik": {"menue": null, "episode": null}
+}

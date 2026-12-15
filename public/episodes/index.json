@@ -1,0 +1,23 @@
+{
+  "_hinweis": "Episodenkatalog. Neue Folge = JSON-Datei in diesen Ordner legen und hier eintragen. Kein Code nötig.",
+  "pakete": {
+    "gratis":  {"titel": "Gratis", "preis": null},
+    "paket_a": {"titel": "Paket I: Episoden 3–6", "produkt": "pack_ep03_06"},
+    "paket_b": {"titel": "Paket II: Episoden 7–9", "produkt": "pack_ep07_09"},
+    "paket_c": {"titel": "Paket III: Episoden 10–12", "produkt": "pack_ep10_12"}
+  },
+  "episoden": [
+    {"id": "ep01", "nummer": 1,  "titel": "Das erste Erlöschen",     "spielprinzip": "Erkundung, Rätsel",     "datei": "episode01.json", "paket": "gratis"},
+    {"id": "ep02", "nummer": 2,  "titel": "Fracht ohne Absender",    "spielprinzip": "Schleichen",            "datei": "episode02.json", "paket": "gratis"},
+    {"id": "ep03", "nummer": 3,  "titel": "Markt der tausend Lampen","spielprinzip": "Handel, Verhandlung",   "datei": "episode03.json", "paket": "paket_a"},
+    {"id": "ep04", "nummer": 4,  "titel": "Gärten im Eis",           "spielprinzip": "Pflanzenrätsel",        "datei": "episode04.json", "paket": "paket_a"},
+    {"id": "ep05", "nummer": 5,  "titel": "Das Funkecho",            "spielprinzip": "Code-Rätsel",           "datei": "episode05.json", "paket": "paket_a"},
+    {"id": "ep06", "nummer": 6,  "titel": "Schwarmsturm",            "spielprinzip": "Raumkampf, Rettung",    "datei": "episode06.json", "paket": "paket_a"},
+    {"id": "ep07", "nummer": 7,  "titel": "Der Konsul lädt ein",     "spielprinzip": "Infiltration",          "datei": "episode07.json", "paket": "paket_b"},
+    {"id": "ep08", "nummer": 8,  "titel": "Rückwärtskarte",          "spielprinzip": "Navigationspuzzle",     "datei": "episode08.json", "paket": "paket_b"},
+    {"id": "ep09", "nummer": 9,  "titel": "Die Dunkelwerft",         "spielprinzip": "Bossfight",             "datei": "episode09.json", "paket": "paket_b"},
+    {"id": "ep10", "nummer": 10, "titel": "Verrat auf der Brücke",   "spielprinzip": "Teamwechsel-Rätsel",    "datei": "episode10.json", "paket": "paket_c"},
+    {"id": "ep11", "nummer": 11, "titel": "Das Herz des Gürtels",    "spielprinzip": "Kombinationsrätsel",    "datei": "episode11.json", "paket": "paket_c"},
+    {"id": "ep12", "nummer": 12, "titel": "Das letzte Licht",        "spielprinzip": "Finale",                "datei": "episode12.json", "paket": "paket_c"}
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "ep01",
+  "nummer": 1,
+  "titel": "Das erste Erlöschen",
+  "spielprinzip": "Erkundung + Rätsel",
+  "start": "s1_anflug",
+  "naechste": "ep02",
+  "wertung": {
+    "hinweis_kostet": 1,
+    "fehler_pro_punkt": 3,
+    "_erklaerung": "3 Sterne minus (genutzte Hinweise x hinweis_kostet + Fehler / fehler_pro_punkt), mindestens 1 Stern."
+  },
+  "boni": {
+    "extra_prisma": {
+      "titel": "Ersatzprisma",
+      "text": "Bosco hat ein Ersatzprisma aus der Station gesichert. Ein Wertungspunkt wird erlassen.",
+      "erlass": 1
+    }
+  },
+  "szenen": [
+    {
+      "id": "s1_anflug",
+      "ort": "Nachtigall, Anflug auf Kaltmoor",
+      "hintergrund": "deck",
+      "zeilen": [
+        {"sprecher": "Bosco", "emotion": "besorgt", "text": "Kaltmoor antwortet nicht. Seit drei Nächten kein Funk, kein Licht. Das ist nicht normal, Ilka."},
+        {"sprecher": "Ilka", "emotion": "entschlossen", "text": "Der Turm hat seit zweihundert Jahren jede Nacht geleuchtet. Wir gehen rein."},
+        {"sprecher": "Odalys", "emotion": "froh", "text": "Ich nehme Setzlinge mit. Wenn dort unten was wächst, das nicht wachsen sollte, will ich es sehen."},
+        {"sprecher": "Quirl", "emotion": "entschlossen", "text": "*Surren* Schwarm bereit. Hundert Beine, null Angst."}
+      ],
+      "folge": "s2_turm"
+    },
+    {
+      "id": "s2_turm",
+      "ort": "Leuchtturm Kaltmoor, Eingangshalle",
+      "hintergrund": "halle",
+      "aufgabe": "Die große Lichtlinse ist erloschen. Finde drei Prismen und setze sie ein.",
+      "zeilen": [
+        {"sprecher": "Ilka", "emotion": "besorgt", "text": "Seht euch die Wände an. Das Licht wurde nicht gelöscht. Es wurde abgezogen."},
+        {"sprecher": "Bosco", "emotion": "besorgt", "text": "Als hätte etwas das Leuchten ausgetrunken."}
+      ],
+      "raetsel": [
+        {"id": "r_bruecke", "typ": "bruecke", "figur": "Quirl", "titel": "Eingestürzter Aufgang", "hinweis": "Der Aufgang ist eingestürzt. Quirl formt eine Brücke.", "belohnung": "prisma", "pos": [0.2, 0.55],
+         "erfolg": {"sprecher": "Quirl", "emotion": "froh", "text": "Brücke steht. Prisma gefunden. Glänzt. Mag ich."}},
+        {"id": "r_pflanze", "typ": "pflanze", "figur": "Odalys", "titel": "Verwurzelte Tür", "hinweis": "Eine verschlossene Tür ist mit Wurzeln versiegelt. Ein Setzling öffnet sie.", "belohnung": "prisma", "pos": [0.5, 0.5],
+         "erfolg": {"sprecher": "Odalys", "emotion": "froh", "text": "Seht ihr? Man muss Wurzeln nur höflich bitten. Und ihnen den Weg zeigen."}},
+        {"id": "r_code", "typ": "code", "figur": "Bosco", "titel": "Funkpult", "hinweis": "Das Funkpult spielt ein Lichtmuster. Wiederhole die Folge, um das letzte Prisma freizugeben.", "belohnung": "prisma", "pos": [0.8, 0.56],
+         "parameter": {"lampen": 4, "runden": [3, 4, 5]},
+         "erfolg": {"sprecher": "Bosco", "emotion": "froh", "text": "Alte Pulte singen gern, wenn man ihnen zuhört. Das letzte Prisma, bitte sehr."}},
+        {"id": "r_linse", "typ": "linse", "figur": "Ilka", "titel": "Treppe zur Turmspitze", "hinweis": "Die Prismen sitzen. Richte die drei Linsenringe nach den Sternenströmungen aus, bis das Licht durchgeht.", "pos": [0.5, 0.06],
+         "voraussetzung": ["r_bruecke", "r_pflanze", "r_code"],
+         "gesperrt_text": "Die Linse ist leer. Erst drei Prismen finden.",
+         "erfolg": {"sprecher": "Ilka", "emotion": "entschlossen", "text": "Strömung steht. Licht steht. Weiter."}}
+      ],
+      "objekte": [
+        {"titel": "Logbuch des Wärters", "pos": [0.35, 0.78], "zeilen": [
+          {"sprecher": "Ilka", "emotion": "neutral", "text": "Letzter Eintrag: ‚Licht flackert. Kein Wind. Kein Grund.‘ Dann nichts mehr."},
+          {"sprecher": "Odalys", "emotion": "besorgt", "text": "Kein Wärter, kein Abschied. Er hat seinen Tee stehen lassen."}
+        ]},
+        {"titel": "Kalte Wand", "pos": [0.66, 0.78], "zeilen": [
+          {"sprecher": "Bosco", "emotion": "neutral", "text": "Die Leuchtfarbe ist grau. Nicht verbrannt. Eher... leer gelesen, wie eine alte Zeitung."},
+          {"sprecher": "Quirl", "emotion": "besorgt", "text": "Wand kalt. Zu kalt. Schwarm mag das nicht."}
+        ]}
+      ],
+      "folge": "s3_linse"
+    },
+    {
+      "id": "s3_linse",
+      "ort": "Turmspitze",
+      "hintergrund": "turmspitze",
+      "zeilen": [
+        {"sprecher": "Odalys", "emotion": "froh", "text": "Die Linse leuchtet wieder! Nur ganz schwach."},
+        {"sprecher": "Ilka", "emotion": "besorgt", "text": "Und sie zeigt etwas. Eine Linie von Kaltmoor zu einem Punkt, den es auf keiner meiner Karten gibt."},
+        {"sprecher": "Bosco", "emotion": "besorgt", "text": "Da ist noch etwas im Funk. Ein Rauschen, das nicht rauscht. Eher ein Flüstern."},
+        {"sprecher": "Unbekannt", "text": "...stille..."}
+      ],
+      "wahl": [
+        {"text": "Ilka: Wir folgen der Linie.", "folge": "s4_cliff"},
+        {"text": "Bosco: Erst die Station sichern.", "folge": "s4_cliff", "bonus": "extra_prisma"}
+      ]
+    },
+    {
+      "id": "s4_cliff",
+      "ort": "Nachtigall, Abflug",
+      "hintergrund": "deck",
+      "zeilen": [
+        {"sprecher": "Quirl", "emotion": "besorgt", "text": "Achtung. Fremdes Schiff. Schwarz. Kein Licht."},
+        {"sprecher": "Konsul Dunmore (Funk)", "emotion": "neutral", "text": "Kaltmoor gehört ab jetzt dem Helion-Kontor. Fahren Sie bitte weiter, Kapitänin. Ich sorge für das Licht."},
+        {"sprecher": "Ilka", "emotion": "entschlossen", "text": "Der Mann lügt. Und er weiß mehr, als er sagt."}
+      ],
+      "cliffhanger": "Der Turm von Kaltmoor erlischt wieder. Auf der Karte erscheint eine neue Markierung: Episode 2."
+    }
+  ]
+}

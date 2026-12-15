@@ -1,0 +1,23 @@
+html, body { margin: 0; height: 100%; background: #0d1418; overflow: hidden; overscroll-behavior: none; }
+#game { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+#overlay { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+.ov-hintergrund { position: absolute; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; pointer-events: auto; padding: 12px; }
+.ov-tafel { background: #16222a; color: #efe2c4; border: 2px solid #d9a441; outline: 1px solid rgba(217,164,65,.4); outline-offset: -8px;
+  border-radius: 10px; padding: 22px 24px; max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto; box-sizing: border-box;
+  font-family: Georgia, "Palatino Linotype", serif; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+.ov-tafel h2 { color: #f3d48a; margin: 0 0 10px; letter-spacing: .06em; font-size: 1.4rem; }
+.ov-tafel a { color: #f3d48a; }
+.ov-klein { font-size: .85rem; opacity: .85; }
+.ov-liste { list-style: none; padding: 0; margin: 12px 0; }
+.ov-produkt { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(217,164,65,.25); }
+.ov-knopf { background: #d9a441; color: #0d1418; font: bold 1rem Georgia, serif; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+.ov-knopf:hover { background: #f3d48a; }
+.ov-knopf:disabled { background: #5d5a50; color: #cfc8b4; cursor: default; }
+.ov-knopf.zweit { background: #8a7a5a; }
+.ov-reihe { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+.ov-check { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; margin: 10px 0; }
+.ov-check input { width: 22px; height: 22px; flex: none; }
+.ov-feld { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; gap: 12px; }
+.ov-feld select, .ov-feld input { font-size: 1rem; min-height: 36px; }
+.ov-hinweis { color: #9fd36b; min-height: 1.2em; }
+code { font-size: .8rem; word-break: break-all; }

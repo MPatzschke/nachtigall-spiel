@@ -11,17 +11,17 @@ export const feilschen: PuzzleFabrik = (k) => {
   const ware = param<string>(k, 'ware', 'die Ware');
   const wer = param<string>(k, 'haendler', 'Die Händlerin');
   const { scene: s, bereich: b } = k;
-  let angebot = Math.round((min + max) / 2 / schritt) * schritt, rest = runden, fertig = false;
+  let angebot = Math.round((min + (max - min) * 0.2) / schritt) * schritt, rest = runden, fertig = false;
 
   s.add.text(b.centerX, b.y + 6, `${wer} verlangt viel für ${ware}.\nWie viel Talern bietest du?`, textStil(s, 0.028, CONFIG.farben.pergament, { align: 'center', wordWrap: { width: b.width * 0.9 } })).setOrigin(0.5, 0);
-  const zahl = s.add.text(b.centerX, b.centerY - 10, '', textStil(s, 0.1, CONFIG.farben.messingHell, { fontStyle: 'bold' })).setOrigin(0.5);
-  const antwort = s.add.text(b.centerX, b.bottom - 70, '', textStil(s, 0.026, 0xf3d48a, { align: 'center', fontStyle: 'italic', wordWrap: { width: b.width * 0.9 } })).setOrigin(0.5, 1);
+  const zahl = s.add.text(b.centerX, b.y + b.height * 0.3, '', textStil(s, 0.1, CONFIG.farben.messingHell, { fontStyle: 'bold' })).setOrigin(0.5);
+  const antwort = s.add.text(b.centerX, b.y + b.height * 0.52, '', textStil(s, 0.026, 0xf3d48a, { align: 'center', fontStyle: 'italic', wordWrap: { width: b.width * 0.9 } })).setOrigin(0.5, 0.5);
   const zeige = () => { zahl.setText(`${angebot} T`); };
   zeige();
   const aendern = (d: number) => { if (fertig) return; angebot = Math.max(min, Math.min(max, angebot + d)); Sound.klick(); zeige(); };
-  knopf(s, b.centerX - b.width * 0.3, b.centerY - 10, '− ' + schritt, () => aendern(-schritt), { klein: true, breite: 120 });
-  knopf(s, b.centerX + b.width * 0.3, b.centerY - 10, '+ ' + schritt, () => aendern(schritt), { klein: true, breite: 120 });
-  knopf(s, b.centerX, b.centerY + 90, 'Angebot machen', () => {
+  knopf(s, b.centerX - b.width * 0.3, b.y + b.height * 0.3, '− ' + schritt, () => aendern(-schritt), { klein: true, breite: 120 });
+  knopf(s, b.centerX + b.width * 0.3, b.y + b.height * 0.3, '+ ' + schritt, () => aendern(schritt), { klein: true, breite: 120 });
+  knopf(s, b.centerX, b.y + b.height * 0.76, 'Angebot machen', () => {
     if (fertig) return;
     rest--;
     const nah = angebot / grenze;

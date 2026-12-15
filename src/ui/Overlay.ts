@@ -1,3 +1,4 @@
+import { CONFIG } from '../core/config';
 import { backend } from '../core/BackendClient';
 import { Entitlements } from '../core/Entitlements';
 import { PRODUKTE, SCHIFFSFARBEN } from '../core/Products';
@@ -29,6 +30,10 @@ export function frage(titel: string, text: string, ja: string, nein: string): Pr
 }
 
 export function zeigeShop(nachSchliessen?: () => void) {
+  if (CONFIG.testBuild) {
+    void frage('Kommt später', 'Das ist eine Testversion. Weitere Episoden erscheinen später, ein Kauf ist hier nicht möglich.', 'OK', 'Schließen').then(() => nachSchliessen?.());
+    return;
+  }
   const produkte = PRODUKTE.map((p) => {
     const hat = Entitlements.besitzt(p.id);
     return `<li class="ov-produkt">

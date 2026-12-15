@@ -1,6 +1,9 @@
 // Zentrale, über .env konfigurierbare Einstellungen.
 export const CONFIG = {
   apiBase: (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') || '',
+  /** Testversion: kein Shop, keine Käufe, Hinweis und Feedback-Link. Standard: an (VITE_TEST_BUILD=0 schaltet aus). */
+  testBuild: (import.meta.env.VITE_TEST_BUILD as string | undefined) !== '0',
+  feedbackUrl: (import.meta.env.VITE_FEEDBACK_URL as string | undefined) || 'https://github.com/MPatzschke/nachtigall-spiel/issues/new',
   assetConfig: (import.meta.env.VITE_ASSET_CONFIG as string | undefined) || 'assets/assets.json',
   episodenKatalog: 'episodes/index.json',
   episodenOrdner: 'episodes/',

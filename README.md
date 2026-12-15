@@ -6,6 +6,9 @@ Läuft auf Handy (Hoch- und Querformat) und Desktop. Spielstand in `localStorage
 **Stand:** spielbarer Prototyp mit Episode 1 (Erkundung, 4 Rätsel, eine Wahl mit Bonus, Sterne, Cliffhanger).
 Episoden 2–12 stehen im Katalog und erscheinen als „in Arbeit“, bis ihre JSON-Datei vorhanden ist.
 
+**Testen mit anderen:** siehe [TESTEN.md](TESTEN.md). Standardmäßig baut das Projekt eine Testversion ohne Shop
+(`VITE_TEST_BUILD=0` schaltet den Shop wieder ein).
+
 ## Schnellstart
 
 ```bash

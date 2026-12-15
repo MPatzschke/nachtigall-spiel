@@ -49,7 +49,9 @@ export class MenuScene extends Phaser.Scene {
     // Fußleiste
     const fy = H - (hoch ? 120 : 52);
     const knoepfe: [string, () => void][] = [
-      ['Laden', () => zeigeShop(() => this.scene.restart())],
+      CONFIG.testBuild
+        ? ['Feedback', () => { if (!window.open(CONFIG.feedbackUrl, '_blank', 'noopener')) location.href = CONFIG.feedbackUrl; }]
+        : ['Laden', () => zeigeShop(() => this.scene.restart())],
       ['Einstellungen', () => zeigeEinstellungen(() => this.scene.restart())]
     ];
     knoepfe.forEach(([t, f], i) => knopf(this, W / 2 + (i - 0.5) * (hoch ? 260 : 240), fy, t, f, { klein: true, breite: hoch ? 240 : 220 }));
@@ -60,6 +62,11 @@ export class MenuScene extends Phaser.Scene {
       this.add.text(lw * (i + 1), ly, t, textStil(this, 0.02, F.pergament, { fontStyle: 'italic' })).setOrigin(0.5, 1).setAlpha(0.8)
         .setInteractive({ useHandCursor: true }).on('pointerup', () => { if (!window.open(url, '_blank', 'noopener')) location.href = url; });
     });
+    if (CONFIG.testBuild) {
+      this.add.text(W - 12, 12, 'TESTVERSION · Episode 1 spielbar · Stand wird lokal im Browser gespeichert', textStil(this, 0.018, F.messingHell, {
+        backgroundColor: 'rgba(13,20,24,0.8)', padding: { x: 8, y: 4 }, align: 'right', wordWrap: { width: W * 0.6 }
+      })).setOrigin(1, 0);
+    }
     this.add.text(12, 12, 'Empfohlen ab 8 Jahren', textStil(this, 0.018, F.pergament, { backgroundColor: 'rgba(13,20,24,0.7)', padding: { x: 8, y: 4 } })).setAlpha(0.8);
   }
 
@@ -77,7 +84,7 @@ export class MenuScene extends Phaser.Scene {
     this.add.text(x + 10, y + 6 + fs(this, 0.048), e.titel, textStil(this, 0.021, spielbar ? F.pergament : 0x77756d, { wordWrap: { width: w - 20 }, fontStyle: 'bold' }));
     let status = '';
     if (!verfuegbar) status = 'in Arbeit';
-    else if (!gekauft) status = `🔒 ${kat.pakete[e.paket]?.titel.split(':')[0] ?? 'Paket'}`;
+    else if (!gekauft) status = CONFIG.testBuild ? 'kommt später' : `🔒 ${kat.pakete[e.paket]?.titel.split(':')[0] ?? 'Paket'}`;
     else if (!frei) status = `nach Folge ${e.nummer - 1}`;
     else if (fort.abgeschlossen) status = sterneText(fort.sterne);
     else if (fort.szene) status = '▶ weiterspielen';

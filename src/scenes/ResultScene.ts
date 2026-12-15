@@ -57,7 +57,7 @@ export class ResultScene extends Phaser.Scene {
     if (naechste) {
       const da = await EpisodeLoader.verfuegbar(naechste.datei);
       const gekauft = Entitlements.paketGekauft(kat, naechste);
-      const label = !da ? `Episode ${naechste.nummer}: demnächst` : gekauft ? `Weiter: Episode ${naechste.nummer}` : 'Paket ansehen';
+      const label = !da ? `Episode ${naechste.nummer}: demnächst` : gekauft ? `Weiter: Episode ${naechste.nummer}` : (CONFIG.testBuild ? `Episode ${naechste.nummer}: kommt später` : 'Paket ansehen');
       const k = knopf(this, W / 2 + bw * 0.22, by, label, () => {
         if (!gekauft) return zeigeShop();
         this.scene.start('Episode', { eintrag: naechste, fortsetzen: false });

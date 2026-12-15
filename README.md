@@ -64,6 +64,11 @@ Der Datei-Speicher (`server/src/store.ts`) ist für Tests gedacht. Für Produkti
 
 ## Deployment
 
+**GitHub Pages (eingerichtet):** Jeder Push auf `main` baut und veröffentlicht das Spiel über
+`.github/workflows/pages.yml`. Einmalig im Repo unter *Settings → Pages → Source* „GitHub Actions“ wählen.
+Optional unter *Settings → Variables* `VITE_API_BASE` setzen, sobald der Server läuft. Prüfungen (Episoden,
+Build, Server-Typecheck) laufen in `.github/workflows/ci.yml`.
+
 **Frontend (statisch):** `npm run build` erzeugt `dist/`. Das funktioniert auf jedem statischen Hoster
 (Netlify, Cloudflare Pages, GitHub Pages, eigener Webspace). Durch `base: './'` auch in Unterordnern.
 `VITE_API_BASE` vor dem Build setzen. Episoden-JSONs liegen danach unter `dist/episodes/` und können dort

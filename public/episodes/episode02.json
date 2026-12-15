@@ -1,0 +1,310 @@
+{
+ "id": "ep02",
+ "nummer": 2,
+ "titel": "Fracht ohne Absender",
+ "spielprinzip": "Schleichen",
+ "start": "s1_verfolgung",
+ "naechste": "ep03",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "frachtliste": {
+   "titel": "Kopierte Ladeliste",
+   "text": "Bosco hat die Ladeliste abgeschrieben. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_verfolgung",
+   "ort": "Nachtigall, im Windschatten des Frachters",
+   "hintergrund": "deck",
+   "zeilen": [
+    {
+     "sprecher": "Quirl",
+     "text": "*Surren* Frachter voraus. Name: Gleichmut. Flagge: keine. Kurs: gleichmäßig. Zu gleichmäßig.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Wer so ruhig fährt, hat etwas zu verbergen. Wir bleiben im Windschatten.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Sein Funk sendet nur Zahlen. Ein Frachter, der in Zahlen spricht. Das ist wie ein Dichter, der nur hustet.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Und die Kisten! Ich schwöre, eine hat gerade geatmet. Darf ich nachsehen? Bitte?",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Wir gehen an Bord. Leise. Quirl vorweg.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "folge": "s2_laderaum"
+  },
+  {
+   "id": "s2_laderaum",
+   "ort": "Frachter Gleichmut, Laderaum",
+   "hintergrund": "frachter",
+   "aufgabe": "Komm ungesehen durch den Laderaum und öffne den Lüftungsschacht.",
+   "zeilen": [
+    {
+     "sprecher": "Quirl",
+     "text": "Wachen zählen: zwei. Müde. Aber nicht blind.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Beobachte ihre Wege. Jede Wache geht immer dieselbe Runde.",
+     "emotion": "froh"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_schleich",
+     "typ": "schleichen",
+     "figur": "Quirl",
+     "titel": "Wachen im Laderaum",
+     "hinweis": "Quirl huscht als Schatten zwischen den Kisten. Wachen sehen nur geradeaus. Dunkle Felder verbergen.",
+     "pos": [
+      0.28,
+      0.58
+     ],
+     "parameter": {
+      "raster": [
+       "S...#..",
+       ".##.#.#",
+       "...D...",
+       ".#.##.#",
+       "D.....Z"
+      ],
+      "wachen": [
+       {
+        "pfad": [
+         [
+          2,
+          2
+         ],
+         [
+          3,
+          2
+         ],
+         [
+          4,
+          2
+         ]
+        ],
+        "reichweite": 3
+       },
+       {
+        "pfad": [
+         [
+          2,
+          5
+         ],
+         [
+          2,
+          6
+         ]
+        ],
+        "reichweite": 2
+       }
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Hindurch. Niemand sah Schwarm. Schwarm war Staub.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_schacht",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Lüftungsschacht",
+     "hinweis": "Das Gitter des Schachts klemmt. Eine Kletterranke kann den Riegel zur Seite drücken.",
+     "pos": [
+      0.72,
+      0.5
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        12,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        10,
+        10,
+        10
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 1,
+      "ziel": 2
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Entschuldige, kleine Ranke. Das war unhöflich eng. Aber danke.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "objekte": [
+    {
+     "titel": "Kiste mit Löchern",
+     "pos": [
+      0.5,
+      0.82
+     ],
+     "zeilen": [
+      {
+       "sprecher": "Odalys",
+       "text": "Luftlöcher. Und darin: Messingrohre, die summen. Nichts Lebendiges. Schade. Und gleichzeitig: Gott sei Dank.",
+       "emotion": "besorgt"
+      },
+      {
+       "sprecher": "Unbekannt",
+       "text": "...durst...",
+       "emotion": "neutral"
+      }
+     ]
+    }
+   ],
+   "folge": "s3_kabine"
+  },
+  {
+   "id": "s3_kabine",
+   "ort": "Frachter Gleichmut, Funk- und Frachtkabine",
+   "hintergrund": "frachter",
+   "aufgabe": "Knacke das Frachtsiegel und finde heraus, wohin die Ladung geht.",
+   "zeilen": [
+    {
+     "sprecher": "Bosco",
+     "text": "Frachtbrief ohne Absender. Aber Papier lügt schlechter als Menschen.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Sortiere die Anlaufhäfen. Dann sehen wir, wohin die Kisten wandern.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_siegel",
+     "typ": "code",
+     "figur": "Bosco",
+     "titel": "Frachtsiegel",
+     "hinweis": "Das Siegelschloss reagiert auf Lichtsignale. Wiederhole die Folge.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "lampen": 4,
+      "runden": [
+       3,
+       4,
+       5
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Ein Schloss, das Musik will. Wie schön altmodisch.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_route",
+     "typ": "reihenfolge",
+     "figur": "Ilka",
+     "titel": "Anlaufhäfen",
+     "hinweis": "Bringe die Häfen in die Reihenfolge, in der der Frachter sie anläuft (aufsteigend nach der Entfernung vom Rand).",
+     "pos": [
+      0.7,
+      0.45
+     ],
+     "parameter": {
+      "frage": "Ordne die Häfen von nah nach fern (Rand des Gürtels zuerst).",
+      "elemente": [
+       "Kaltmoor",
+       "Nebelsaum",
+       "Lampengrund",
+       "Tausendlampen-Markt"
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Endhafen Markt der tausend Lampen. Dort laden sie um.",
+      "emotion": "entschlossen"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Ladeliste abschreiben (Bosco)",
+     "folge": "s4_cliff",
+     "bonus": "frachtliste"
+    },
+    {
+     "text": "Sofort verschwinden (Ilka)",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Nachtigall, Abflug",
+   "hintergrund": "deck",
+   "zeilen": [
+    {
+     "sprecher": "Odalys",
+     "text": "Dieses Rohr hat gesummt, als ich es berührte. Als würde es sprechen.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Helion nennt sie Lichtsammler. Sie ziehen das Licht aus den Türmen und halten es fest wie Schmetterlinge im Glas.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Dann ist das Licht nicht fort. Es ist eingesperrt. Auf zum Markt.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...durst..."
+    }
+   ],
+   "cliffhanger": "Im Frachtbrief steht ein einziges Wort in Dunmores Handschrift: „Probe“. Die Kisten gehen zum Markt der tausend Lampen. Dort wartet die nächste Frage."
+  }
+ ]
+}

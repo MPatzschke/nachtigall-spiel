@@ -1,0 +1,335 @@
+{
+ "id": "ep05",
+ "nummer": 5,
+ "titel": "Das Funkecho",
+ "spielprinzip": "Code-Rätsel",
+ "start": "s1_echo",
+ "naechste": "ep06",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "stimmgabel": {
+   "titel": "Stimmgabel",
+   "text": "Bosco stimmt die Anlage fein ab. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_echo",
+   "ort": "Nachtigall, Anflug auf die Echoinsel Wimmerholm",
+   "hintergrund": "deck",
+   "zeilen": [
+    {
+     "sprecher": "Bosco",
+     "text": "Das Echo kommt von dort unten. Wimmerholm. Eine Insel aus glattem Fels. Sie wirft jedes Signal zurück, aber spät. Manchmal Jahre später.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Dann hören wir die Stimme des Kaltmoor-Wärters von damals?",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Gefangen im Gestein. Wie ein Brief in einer Flasche.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Dann nehmen wir die Flasche und lesen den Brief.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Hinweis: Echo spricht nicht normal. Echo spricht in Codes.",
+     "emotion": "neutral"
+    }
+   ],
+   "folge": "s2_funkraum"
+  },
+  {
+   "id": "s2_funkraum",
+   "ort": "Wimmerholm, alter Funkraum",
+   "hintergrund": "funkraum",
+   "aufgabe": "Entschlüssele die Botschaften des Echos und finde heraus, woher sie stammen.",
+   "zeilen": [
+    {
+     "sprecher": "Bosco",
+     "text": "Hier. Ein Funkpult aus der Zeit, als man Funk noch für Poesie hielt. Es druckt das Echo in Streifen.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_caesar",
+     "typ": "chiffre",
+     "figur": "Bosco",
+     "titel": "Erster Streifen",
+     "hinweis": "Der Text ist um einen festen Wert verschoben. Drehe am Schlüssel, bis ein Wort lesbar wird.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "klartext": "DUNKELWERFT",
+      "verschiebung": 5,
+      "modus": "caesar",
+      "hinweisText": "Die Verschiebung ist klein."
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Dunkelwerft. Das klingt nach einem Ort, den man nicht besuchen möchte.",
+      "emotion": "besorgt"
+     }
+    },
+    {
+     "id": "r_peilung",
+     "typ": "karte",
+     "figur": "Ilka",
+     "titel": "Peilung des Echos",
+     "hinweis": "Folge den Pfeilen des Echos vom Kaltmoor-Turm bis zu seiner Quelle. Pfeile zeigen, wohin das Signal lief.",
+     "pos": [
+      0.72,
+      0.5
+     ],
+     "parameter": {
+      "knoten": [
+       {
+        "id": "k",
+        "name": "Kaltmoor",
+        "x": 0.05,
+        "y": 0.5
+       },
+       {
+        "id": "n",
+        "name": "Nebelsaum",
+        "x": 0.3,
+        "y": 0.2
+       },
+       {
+        "id": "r",
+        "name": "Rabenfels",
+        "x": 0.3,
+        "y": 0.8
+       },
+       {
+        "id": "w",
+        "name": "Wimmerholm",
+        "x": 0.55,
+        "y": 0.5
+       },
+       {
+        "id": "l",
+        "name": "Lampengrund",
+        "x": 0.8,
+        "y": 0.2
+       },
+       {
+        "id": "s",
+        "name": "Sturmkap",
+        "x": 0.95,
+        "y": 0.8
+       }
+      ],
+      "kanten": [
+       [
+        "k",
+        "n"
+       ],
+       [
+        "k",
+        "r"
+       ],
+       [
+        "n",
+        "l"
+       ],
+       [
+        "r",
+        "w"
+       ],
+       [
+        "w",
+        "s"
+       ],
+       [
+        "l",
+        "w"
+       ],
+       [
+        "n",
+        "w"
+       ]
+      ],
+      "start": "k",
+      "ziel": "s",
+      "rueckwaerts": false
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Sturmkap. Dorthin flog das Signal. Dort liegt etwas, das gerufen hat.",
+      "emotion": "entschlossen"
+     }
+    }
+   ],
+   "folge": "s3_hoehle"
+  },
+  {
+   "id": "s3_hoehle",
+   "ort": "Wimmerholm, Echohöhle",
+   "hintergrund": "funkraum",
+   "aufgabe": "Öffne die Archivkiste, dämpfe das Echo und lies den letzten Streifen.",
+   "zeilen": [
+    {
+     "sprecher": "Quirl",
+     "text": "Archivkiste. Schloss. Drei Formen. Schwarm kann Formen.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Und das Echo ist zu laut. Wir brauchen etwas, das Schall schluckt.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_kiste",
+     "typ": "schloss",
+     "figur": "Quirl",
+     "titel": "Archivkiste",
+     "hinweis": "Das Schloss verlangt drei Formen. Quirl liest die Hinweise und formt den Schlüssel.",
+     "pos": [
+      0.2,
+      0.5
+     ],
+     "parameter": {
+      "raeder": [
+       [
+        "◆",
+        "●",
+        "▲",
+        "■"
+       ],
+       [
+        "◆",
+        "●",
+        "▲",
+        "■"
+       ],
+       [
+        "◆",
+        "●",
+        "▲",
+        "■"
+       ]
+      ],
+      "loesung": [
+       1,
+       2,
+       3
+      ],
+      "hinweise": [
+       "Die erste Form hat keine einzige Ecke.",
+       "Die zweite Form hat genau drei Ecken.",
+       "Die dritte Form hat vier gleich lange Seiten."
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Klick. Kiste offen. Schwarm mag Formen. Schwarm mag Klick.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_moos",
+     "typ": "auswahl",
+     "figur": "Odalys",
+     "titel": "Echo dämpfen",
+     "hinweis": "Welches Material schluckt den Schall in der Höhle am besten? Odalys weiß es.",
+     "pos": [
+      0.5,
+      0.4
+     ],
+     "parameter": {
+      "frage": "Welches Material dämpft das Echo am besten?",
+      "optionen": [
+       "Glatte Eisplatten",
+       "Dichtes Moospolster",
+       "Blanke Metallbleche",
+       "Spiegelnde Wasserbecken"
+      ],
+      "loesung": 1
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Moos! Weich, dicht, geduldig. Das beste Dämmmaterial der Welt.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_umkehr",
+     "typ": "chiffre",
+     "figur": "Bosco",
+     "titel": "Letzter Streifen",
+     "hinweis": "Dieser Streifen ist verschoben und rückwärts geschrieben. Drehe am Schlüssel und kehre den Text um.",
+     "pos": [
+      0.8,
+      0.5
+     ],
+     "parameter": {
+      "klartext": "SIEBEN SEGEL",
+      "verschiebung": 2,
+      "modus": "umkehr",
+      "hinweisText": "Zwei Dinge sind schiefgegangen: Verschiebung und Richtung."
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "„Sieben Segel“. Ein Konvoi. In Not. Und niemand hat geantwortet. Bis jetzt.",
+      "emotion": "besorgt"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Bosco: Die Anlage feinstimmen und mitschneiden",
+     "folge": "s4_cliff",
+     "bonus": "stimmgabel"
+    },
+    {
+     "text": "Ilka: Sofort nach Sturmkap aufbrechen",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Nachtigall, Abflug",
+   "hintergrund": "deck",
+   "zeilen": [
+    {
+     "sprecher": "Bosco",
+     "text": "Der Wärter von Kaltmoor, Jorin Halm, schrieb: ‚Sammler Neun ist der Schlüssel. Sie bauen ein Schiff, das alle Lichter auf einmal löscht.‘",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Alle Lichter auf einmal? Aber das ist doch nicht möglich!",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Für Helion offenbar schon. Und ein Konvoi steckt im Sturm. Wir fliegen zuerst zu ihnen.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...hilfe..."
+    }
+   ],
+   "cliffhanger": "Der Himmel über Sturmkap färbt sich violett. Ein Funkspruch bricht durch: „Hier Konvoi Sieben Segel. Wir treiben. Wir haben Kinder an Bord.“"
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "id": "ep11",
+ "nummer": 11,
+ "titel": "Das Herz des Gürtels",
+ "spielprinzip": "Kombinationsrätsel",
+ "start": "s1_herz",
+ "naechste": "ep12",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "herzstein": {
+   "titel": "Splitter des ersten Lichts",
+   "text": "Ein Splitter des alten Lichts liegt warm in Ilkas Hand. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_herz",
+   "ort": "Nachtigall, vor dem Herzen",
+   "hintergrund": "herz",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Es ist so groß wie ein Berg. Und so still.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Tobel",
+     "text": "Vor zweihundert Jahren haben die ersten Wärter hier ein Licht entzündet. Aus diesem einen Licht wurden alle anderen.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Und die Sammler haben es leergetrunken. Es ist wie ein Garten ohne Wasser.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Ich höre etwas. Ein Summen wie von tausend Stimmen, die zugleich flüstern.",
+     "emotion": "besorgt"
+    }
+   ],
+   "folge": "s2_ring"
+  },
+  {
+   "id": "s2_ring",
+   "ort": "Das Herz, Außenring",
+   "hintergrund": "herz",
+   "aufgabe": "Überquere den Kristallring und öffne den ersten Zugang.",
+   "zeilen": [
+    {
+     "sprecher": "Tobel",
+     "text": "Der Weg ist ein Ring aus Kristall. Tragen kann er nur den, der sich Zeit nimmt.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_kristallsteg",
+     "typ": "bruecke",
+     "figur": "Quirl",
+     "titel": "Kristallspalt",
+     "hinweis": "Zwischen den Kristallplatten klaffen Spalten. Quirl formt einen Steg.",
+     "pos": [
+      0.25,
+      0.55
+     ],
+     "parameter": {
+      "raster": [
+       "S.W...Z",
+       "#...W.#",
+       "#.W...#",
+       "#..#..#"
+      ],
+      "buendel": 9
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Steg steht. Kristall singt unter den Füßen. Schwarm summt mit.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_kristallranke",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Kristallranken",
+     "hinweis": "Alte Ranken verschließen den Eingang. Leite eine neue Ranke so, dass sie die alten verdrängt.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        6,
+        10,
+        10,
+        10
+       ],
+       [
+        10,
+        10,
+        9,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 3,
+      "ziel": 2
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Sie weichen zurück. Sie waren nur eingeschüchtert.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "folge": "s3_kern"
+  },
+  {
+   "id": "s3_kern",
+   "ort": "Das Herz, Kern",
+   "hintergrund": "herz",
+   "aufgabe": "Löse die Schlösser des Kerns: Jeder Hinweis führt zu einem Teil der Lösung.",
+   "zeilen": [
+    {
+     "sprecher": "Unbekannt",
+     "text": "...hier...",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Die Stille ist hier. Sie war immer hier. Sie wohnt in der Dunkelheit zwischen den Lichtern.",
+     "emotion": "besorgt"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_herzschlag",
+     "typ": "code",
+     "figur": "Bosco",
+     "titel": "Herzschlag-Muster",
+     "hinweis": "Das Herz schlägt in einem langen Muster. Spiele es nach.",
+     "pos": [
+      0.2,
+      0.5
+     ],
+     "parameter": {
+      "lampen": 4,
+      "runden": [
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Es hat geantwortet. Zum ersten Mal seit zweihundert Jahren.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_klang",
+     "typ": "schloss",
+     "figur": "Bosco",
+     "titel": "Klangschloss",
+     "hinweis": "Das Klangschloss verlangt drei Töne in der richtigen Reihenfolge.",
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "parameter": {
+      "raeder": [
+       [
+        "♩",
+        "♪",
+        "♫",
+        "♬"
+       ],
+       [
+        "♩",
+        "♪",
+        "♫",
+        "♬"
+       ],
+       [
+        "♩",
+        "♪",
+        "♫",
+        "♬"
+       ]
+      ],
+      "loesung": [
+       2,
+       0,
+       3
+      ],
+      "hinweise": [
+       "Zuerst erklingt die doppelte Achtelnote (♫).",
+       "In der Mitte steht die einfache Viertelnote (♩).",
+       "Zum Schluss die doppelte Sechzehntelnote (♬)."
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Drei Töne. Als hätte jemand eine Melodie für uns aufbewahrt.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_kern",
+     "typ": "schloss",
+     "figur": "Ilka",
+     "titel": "Sternenschloss",
+     "hinweis": "Das Schloss des Kerns zeigt vier Ziffern. Die Hinweise stehen in alter Wärterschrift.",
+     "pos": [
+      0.8,
+      0.5
+     ],
+     "parameter": {
+      "raeder": [
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "loesung": [
+       2,
+       4,
+       1,
+       3
+      ],
+      "hinweise": [
+       "Alle vier Ziffern zusammen ergeben 14.",
+       "Die erste Ziffer ist ungerade und kleiner als die zweite.",
+       "Die dritte Ziffer ist gerade und kleiner als alle anderen.",
+       "Die letzte Ziffer ist gerade und größer als die dritte."
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Das Schloss gibt nach. Das erste Licht war nie gestohlen. Es hat nur gewartet.",
+      "emotion": "entschlossen"
+     },
+     "voraussetzung": [
+      "r_kristallsteg",
+      "r_kristallranke",
+      "r_herzschlag",
+      "r_klang"
+     ],
+     "gesperrt_text": "Der Kern ist verschlossen. Erst Steg, Ranken und beide Klangrätsel lösen."
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Ilka: Einen Splitter des ersten Lichts mitnehmen",
+     "folge": "s4_cliff",
+     "bonus": "herzstein"
+    },
+    {
+     "text": "Odalys: Alles unberührt lassen",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Das Herz, Kern",
+   "hintergrund": "herz",
+   "zeilen": [
+    {
+     "sprecher": "Odalys",
+     "text": "Die Stille ist kein Feind. Sie ist ein Echo aus allen Nächten, in denen Schiffe im Dunkeln verloren gingen.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Sie ist einsam. Eine Stimme, die niemand hört, wird irgendwann nur noch Flüstern.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...allein..."
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Wie rührend. Aber der Gürtel braucht Ordnung, nicht Gefühle. Ich bin schon im Herzen, Kapitänin. Kommen Sie bitte nach oben. Es ist Zeit für ein Gespräch unter Erwachsenen.",
+     "emotion": "neutral"
+    }
+   ],
+   "cliffhanger": "Die Kristalle über der Crew leuchten kalt auf. Auf der Turmspitze wartet der Konsul, die Hände auf dem Rücken, und neben ihm ein Gerät, das nur noch einen Knopf braucht."
+  }
+ ]
+}

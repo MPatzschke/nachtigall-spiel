@@ -79,6 +79,8 @@ export class EpisodeScene extends Phaser.Scene {
     SaveManager.speichern();
 
     this.ebene.removeAll(true);
+    this.spieler = undefined;
+    this.crewKnoepfe.clear();
     this.bg?.destroy();
     this.bg = Assets.hintergrund(this, sz.hintergrund).setDepth(0);
     this.ortsBanner(sz.ort);
@@ -310,9 +312,10 @@ export class EpisodeScene extends Phaser.Scene {
 
   private wechsle(id: CrewId) {
     if (id === this.aktiv) return;
+    if (!this.spieler) return;
     this.aktiv = id;
     Sound.klick();
-    this.spieler?.setTexture(Assets.spriteKey(id));
+    this.spieler.setTexture(Assets.spriteKey(id));
     this.crewKnoepfe.forEach((c, cid) => {
       const rand = c.list[1] as Phaser.GameObjects.Rectangle;
       const name = c.list[2] as Phaser.GameObjects.Text;

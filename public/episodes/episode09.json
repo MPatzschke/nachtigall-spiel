@@ -1,0 +1,259 @@
+{
+ "id": "ep09",
+ "nummer": 9,
+ "titel": "Die Dunkelwerft",
+ "spielprinzip": "Bossfight",
+ "start": "s1_anflug",
+ "naechste": "ep10",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "evakuiert": {
+   "titel": "Werftarbeiter in Sicherheit",
+   "text": "Die Arbeiter der Werft sind frühzeitig evakuiert. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_anflug",
+   "ort": "Nachtigall, Anflug auf die Dunkelwerft",
+   "hintergrund": "werft",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Der Plan: Quirl hält die Wachboote ab. Odalys löst die Haltekrallen. Bosco knackt die Sperre. Ich zünde die Hauptlinse, damit das Licht zurückfließt.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Und der Rest von uns hofft auf ein bisschen Glück.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Tobel",
+     "text": "Ich halte das Ruder. Ich war lange genug auf der falschen Seite von Ruderhäusern.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Schwarm bereit. Letzte Meldung vor Gefecht: Schwarm hat euch alle lieb.",
+     "emotion": "froh"
+    }
+   ],
+   "folge": "s2_dock"
+  },
+  {
+   "id": "s2_dock",
+   "ort": "Dunkelwerft, Außendock",
+   "hintergrund": "werft",
+   "aufgabe": "Halte die Wachboote ab und löse die Haltekrallen der Dämmerung.",
+   "zeilen": [
+    {
+     "sprecher": "Dunmore",
+     "text": "Ein Besuch! Wie freundlich. Bitte stören Sie meine Arbeiter nicht. Sie haben Sorgfalt verdient. Und Ruhe.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_schild",
+     "typ": "schwarm",
+     "figur": "Quirl",
+     "titel": "Wachboote abhalten",
+     "hinweis": "Beschütze die Nachtigall und das Beiboot. Fange die Rammbrocken der Werft ab.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "schiffe": 2,
+      "dauer": 28,
+      "tempo": 1.25,
+      "huelle": 3
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Letzte Salve abgefangen. Schwarm bis in die Flügelspitzen müde.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_krallen",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Haltekrallen",
+     "hinweis": "Wurzeln können die Krallen des Docks lockern. Leite sie bis zum Verriegelungsbolzen.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        10,
+        12,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        3,
+        10,
+        10,
+        10
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 1,
+      "ziel": 2
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Die Krallen lösen sich. Pflanzen sind stärker als Stahl, wenn man ihnen Zeit gibt.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "folge": "s3_turm"
+  },
+  {
+   "id": "s3_turm",
+   "ort": "Dunkelwerft, Kommandoturm",
+   "hintergrund": "werft",
+   "aufgabe": "Knacke die Sperre und bringe die Hauptlinse der Dämmerung zum Leuchten.",
+   "zeilen": [
+    {
+     "sprecher": "Bosco",
+     "text": "Die Sperre spricht in sechs Tönen. Ich antworte in der gleichen Sprache.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_sperre",
+     "typ": "code",
+     "figur": "Bosco",
+     "titel": "Sperrsignal",
+     "hinweis": "Die Hauptsperre öffnet sich nur nach einer langen Tonfolge.",
+     "pos": [
+      0.25,
+      0.55
+     ],
+     "parameter": {
+      "lampen": 5,
+      "runden": [
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Sperre auf. Ein alter Funker kann alles, wenn man ihm Zeit zum Zuhören lässt.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_hauptlinse",
+     "typ": "takt",
+     "figur": "Ilka",
+     "titel": "Hauptlinse zünden",
+     "hinweis": "Die Hauptlinse muss im richtigen Takt gezündet werden. Triff den Leuchtbogen fünfmal, bevor die Dämmerung ihr Licht schluckt.",
+     "pos": [
+      0.7,
+      0.4
+     ],
+     "parameter": {
+      "treffer": 5,
+      "tempo": 2.0,
+      "zone": 0.42
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Zündung! Das Licht fließt zurück. Alle Sammler öffnen sich.",
+      "emotion": "entschlossen"
+     },
+     "voraussetzung": [
+      "r_schild",
+      "r_krallen",
+      "r_sperre"
+     ],
+     "gesperrt_text": "Die Hauptlinse ist gesichert. Erst Wachboote, Krallen und Sperre lösen."
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Bosco: Die Werft anfunken und die Arbeiter evakuieren",
+     "folge": "s4_cliff",
+     "bonus": "evakuiert"
+    },
+    {
+     "text": "Ilka: Sofort alle Sammler öffnen",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Dunkelwerft, Dock",
+   "hintergrund": "werft",
+   "zeilen": [
+    {
+     "sprecher": "Odalys",
+     "text": "Es leuchtet! Aus allen Sammlern. Als würde die Werft atmen.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Wirklich geschickt. Sie haben den Prototyp zerstört. Zum Glück war er nur ein Entwurf. Das Original steht anderswo.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Wo?",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Im Herzen. Aber das wissen Sie ja bald. Ihr Steuermann kann Ihnen mehr erzählen.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...wach..."
+    }
+   ],
+   "cliffhanger": "Als die Nachtigall die Werft verlässt, steht der Kurs nicht mehr, wo Ilka ihn gesetzt hat. Jemand auf der Brücke hat ihn verstellt."
+  }
+ ]
+}

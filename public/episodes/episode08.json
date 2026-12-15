@@ -1,0 +1,442 @@
+{
+ "id": "ep08",
+ "nummer": 8,
+ "titel": "Rückwärtskarte",
+ "spielprinzip": "Navigationspuzzle",
+ "start": "s1_tischkarte",
+ "naechste": "ep09",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "kompass": {
+   "titel": "Tobels Kompass",
+   "text": "Tobel leiht der Crew seinen Konvoi-Kompass. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_tischkarte",
+   "ort": "Nachtigall, Kartenraum",
+   "hintergrund": "karte",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Die Pfeile zeigen aus dem Ziel heraus. Als würde jemand erzählen, wie man zurückkommt, ohne je angekommen zu sein.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Tobel",
+     "text": "Rückwärtskarten kenne ich. Die alten Lotsen zeichneten so, damit Piraten keine Route stehlen konnten. Man muss gegen die Strömung denken.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Gegen die Strömung denken. Das ist mein Lebensmotto, nur ohne Karte.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Dann nehmen wir die Karte beim Wort. Und lesen sie von hinten.",
+     "emotion": "froh"
+    }
+   ],
+   "folge": "s2_pfeile"
+  },
+  {
+   "id": "s2_pfeile",
+   "ort": "Nachtigall, Kartentisch",
+   "hintergrund": "karte",
+   "aufgabe": "Fahre auf der Rückwärtskarte GEGEN die Pfeile und entschlüssele die Randnotiz.",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Regel eins: Folge nicht dem Pfeil. Regel zwei: Vertraue dem Pfeil nicht. Regel drei: Es gibt keine Regel drei.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_rueck1",
+     "typ": "karte",
+     "figur": "Ilka",
+     "titel": "Rückwärtskarte I",
+     "hinweis": "Die Pfeile sind verkehrt eingezeichnet. Fahre vom Start (blau) zum Ziel (gold) gegen die Pfeile.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "knoten": [
+       {
+        "id": "a",
+        "name": "Aurum",
+        "x": 0.05,
+        "y": 0.5
+       },
+       {
+        "id": "b",
+        "name": "Fichtenriff",
+        "x": 0.3,
+        "y": 0.2
+       },
+       {
+        "id": "c",
+        "name": "Nebelsaum",
+        "x": 0.3,
+        "y": 0.8
+       },
+       {
+        "id": "d",
+        "name": "Rabenfels",
+        "x": 0.55,
+        "y": 0.2
+       },
+       {
+        "id": "e",
+        "name": "Schlicksand",
+        "x": 0.55,
+        "y": 0.8
+       },
+       {
+        "id": "f",
+        "name": "Dunkelsund",
+        "x": 0.8,
+        "y": 0.35
+       },
+       {
+        "id": "g",
+        "name": "Dunkelwerft",
+        "x": 0.95,
+        "y": 0.65
+       }
+      ],
+      "kanten": [
+       [
+        "b",
+        "a"
+       ],
+       [
+        "c",
+        "a"
+       ],
+       [
+        "d",
+        "b"
+       ],
+       [
+        "e",
+        "c"
+       ],
+       [
+        "e",
+        "b"
+       ],
+       [
+        "f",
+        "d"
+       ],
+       [
+        "g",
+        "e"
+       ],
+       [
+        "g",
+        "f"
+       ]
+      ],
+      "start": "a",
+      "ziel": "g",
+      "rueckwaerts": true
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Dunkelwerft. Wir sind noch lange nicht da, aber jetzt wissen wir, wohin.",
+      "emotion": "entschlossen"
+     }
+    },
+    {
+     "id": "r_randnotiz",
+     "typ": "chiffre",
+     "figur": "Bosco",
+     "titel": "Randnotiz",
+     "hinweis": "Die Notiz am Kartenrand steht ebenfalls rückwärts. Verschoben und gespiegelt.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "klartext": "WERFT IM NORDEN",
+      "verschiebung": 3,
+      "modus": "umkehr",
+      "hinweisText": "Rückwärts gedacht, rückwärts geschrieben."
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Die Werft liegt im Norden. Hinter dem Dunkelsund. Natürlich rückwärts versteckt.",
+      "emotion": "neutral"
+     }
+    }
+   ],
+   "folge": "s3_treibgut"
+  },
+  {
+   "id": "s3_treibgut",
+   "ort": "Treibgut-Feld vor dem Dunkelsund",
+   "hintergrund": "karte",
+   "aufgabe": "Überquere das Treibgutfeld und finde die Strömung zur Werft.",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Vor uns ein Feld aus Wrackteilen. Eine Mauer aus gestrandeten Schiffen. Das ist kein Zufall.",
+     "emotion": "besorgt"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_treibgut",
+     "typ": "bruecke",
+     "figur": "Quirl",
+     "titel": "Treibgut-Brücke",
+     "hinweis": "Quirl legt einen Steg über die Wrackteile.",
+     "pos": [
+      0.2,
+      0.55
+     ],
+     "parameter": {
+      "raster": [
+       "S..W...",
+       "#.W...#",
+       "#...W.Z",
+       "#.#..#."
+      ],
+      "buendel": 11
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Brücke steht. Schwarm hat Wrackteile gezählt. Es sind viele.",
+      "emotion": "besorgt"
+     }
+    },
+    {
+     "id": "r_bewuchs",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Wrack-Bewuchs",
+     "hinweis": "Alte Schlingpflanzen halten das Wrack zusammen. Lenke sie so, dass sich eine Gasse öffnet.",
+     "pos": [
+      0.5,
+      0.4
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        12,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        10,
+        10,
+        10,
+        10
+       ]
+      ],
+      "start": 2,
+      "ziel": 3
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Die Pflanzen geben nach, Schritt für Schritt. Sie kennen den Weg, wenn man fragt.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_rueck2",
+     "typ": "karte",
+     "figur": "Ilka",
+     "titel": "Rückwärtskarte II",
+     "hinweis": "Die zweite Karte ist größer und hat Sackgassen. Fahre gegen die Pfeile zur Werft.",
+     "pos": [
+      0.8,
+      0.5
+     ],
+     "parameter": {
+      "knoten": [
+       {
+        "id": "a",
+        "name": "Wrackgrund",
+        "x": 0.05,
+        "y": 0.5
+       },
+       {
+        "id": "b",
+        "name": "Pechbucht",
+        "x": 0.2,
+        "y": 0.15
+       },
+       {
+        "id": "c",
+        "name": "Rostsund",
+        "x": 0.25,
+        "y": 0.8
+       },
+       {
+        "id": "d",
+        "name": "Grauriff",
+        "x": 0.4,
+        "y": 0.1
+       },
+       {
+        "id": "e",
+        "name": "Möwenstein",
+        "x": 0.45,
+        "y": 0.55
+       },
+       {
+        "id": "f",
+        "name": "Salzmoor",
+        "x": 0.55,
+        "y": 0.9
+       },
+       {
+        "id": "g",
+        "name": "Kettenfels",
+        "x": 0.65,
+        "y": 0.35
+       },
+       {
+        "id": "h",
+        "name": "Docksporn",
+        "x": 0.82,
+        "y": 0.6
+       },
+       {
+        "id": "i",
+        "name": "Dunkelwerft",
+        "x": 0.95,
+        "y": 0.3
+       }
+      ],
+      "kanten": [
+       [
+        "c",
+        "a"
+       ],
+       [
+        "b",
+        "a"
+       ],
+       [
+        "d",
+        "b"
+       ],
+       [
+        "e",
+        "c"
+       ],
+       [
+        "f",
+        "c"
+       ],
+       [
+        "f",
+        "e"
+       ],
+       [
+        "g",
+        "e"
+       ],
+       [
+        "h",
+        "g"
+       ],
+       [
+        "i",
+        "h"
+       ],
+       [
+        "i",
+        "g"
+       ]
+      ],
+      "start": "a",
+      "ziel": "i",
+      "rueckwaerts": true
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Gegen die Pfeile, gegen den Strom, gegen die Erwartung. Da ist die Werft.",
+      "emotion": "entschlossen"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Tobel: Den Konvoi-Kompass der Crew leihen",
+     "folge": "s4_cliff",
+     "bonus": "kompass"
+    },
+    {
+     "text": "Ilka: Nur nach der eigenen Karte fahren",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Nachtigall, vor der Dunkelwerft",
+   "hintergrund": "werft",
+   "zeilen": [
+    {
+     "sprecher": "Quirl",
+     "text": "Meldung: Werft voraus. Schwarz. Kein Licht. Und davor: ein Schiff.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Das ist kein Schiff. Das ist ein Berg mit Segeln.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Auf dem Rumpf steht ein Name. Dämmerung.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Wie poetisch. Und wie schrecklich.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...schlaf..."
+    }
+   ],
+   "cliffhanger": "Im Bauch der Dämmerung glimmen hundert Sammler. Zusammen sind sie genug, um jede Lampe des Gürtels in einer einzigen Nacht zu löschen."
+  }
+ ]
+}

@@ -3,6 +3,14 @@ import { pflanze } from './Pflanze';
 import { code } from './Code';
 import { linse } from './Linse';
 import { auswahl, reihenfolge } from './Generisch';
+import { schleichen } from './Schleichen';
+import { feilschen } from './Feilschen';
+import { chiffre } from './Chiffre';
+import { schwarm } from './Schwarm';
+import { karte } from './Karte';
+import { takt } from './Takt';
+import { team } from './Team';
+import { schloss } from './Schloss';
 import type { PuzzleFabrik } from './types';
 
 /**
@@ -15,7 +23,15 @@ export const PUZZLES: Record<string, PuzzleFabrik> = {
   code,
   linse,
   auswahl,
-  reihenfolge
+  reihenfolge,
+  schleichen,
+  feilschen,
+  chiffre,
+  schwarm,
+  karte,
+  takt,
+  team,
+  schloss
 };
 
 /** Zuordnung Figur -> zuständige Kernfähigkeit (für Hinweise im Spiel). */

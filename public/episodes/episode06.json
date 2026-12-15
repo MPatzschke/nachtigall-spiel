@@ -1,0 +1,245 @@
+{
+ "id": "ep06",
+ "nummer": 6,
+ "titel": "Schwarmsturm",
+ "spielprinzip": "Raumkampf, Rettung",
+ "start": "s1_sturm",
+ "naechste": "ep07",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "steuermann": {
+   "titel": "Steuermann Tobel",
+   "text": "Der erfahrene Konvoi-Steuermann hilft im Sturm. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_sturm",
+   "ort": "Nachtigall, Rand des Sturms",
+   "hintergrund": "sturm",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Sieben Boote. Drei sind schon beschädigt. Ein Sturmband aus Gestein und Blitzen.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Kapitänin Torvane. Wie schön, Sie hier zu hören. Das Kontor ist bereit zu helfen. Gegen eine kleine Unterschrift: Die Lampenrechte der Boote gehen an Helion.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Danke, nein. Wir kümmern uns selbst.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Wie Sie wünschen. Das Angebot bleibt offen. So lange, wie die Boote es durchhalten.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Schwarm startet. Alle Hundert. Schild bereit.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "folge": "s2_sturmband"
+  },
+  {
+   "id": "s2_sturmband",
+   "ort": "Sturmband vor Sturmkap",
+   "hintergrund": "sturm",
+   "aufgabe": "Beschütze die Boote vor den Felsbrocken und finde einen Kurs durch das Sturmband.",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Quirl hält die Brocken ab. Ich lese den Kurs.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_schild",
+     "typ": "schwarm",
+     "figur": "Quirl",
+     "titel": "Schwarmschild",
+     "hinweis": "Ziehe den Schwarm vor die Boote und fange die Trümmer ab, bis das Sturmband vorbeigezogen ist.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "schiffe": 3,
+      "dauer": 24,
+      "tempo": 1.0,
+      "huelle": 3
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Letzter Brocken abgefangen. Schwarm außer Atem. Schwarm trotzdem stolz.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_kurs",
+     "typ": "linse",
+     "figur": "Ilka",
+     "titel": "Kurs durch den Sturm",
+     "hinweis": "Stelle die Navigationsringe so ein, dass die Karte den sicheren Korridor zeigt.",
+     "pos": [
+      0.72,
+      0.5
+     ],
+     "parameter": {
+      "ringe": 3,
+      "schritte": 7
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Der Korridor steht. Alle Boote folgen unserer Laterne.",
+      "emotion": "entschlossen"
+     }
+    }
+   ],
+   "folge": "s3_boote"
+  },
+  {
+   "id": "s3_boote",
+   "ort": "Konvoi Sieben Segel",
+   "hintergrund": "sturm",
+   "aufgabe": "Gib den Notruf an die Küstenwacht und richte das beschädigte Boot mit Rankenschild.",
+   "zeilen": [
+    {
+     "sprecher": "Tobel",
+     "text": "Steuermann Tobel Wirth, Konvoi Sieben Segel. Zwei Boote sind leck, eines hat das Ruder verloren.",
+     "emotion": "besorgt"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_notruf",
+     "typ": "code",
+     "figur": "Bosco",
+     "titel": "Notruf",
+     "hinweis": "Der Notruf muss genau wiederholt werden, sonst versteht ihn niemand. Fünf Signale.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "lampen": 5,
+      "runden": [
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Der Notruf ist raus. Die Küstenwacht hat ihn gehört. Das war Musik für zwei.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_rankenschild",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Rumpfbruch",
+     "hinweis": "Odalys lässt eine Schlingpflanze den Spalt im Rumpf verschließen. Leite die Ranke zur Bruchstelle.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        6,
+        10,
+        10,
+        10
+       ],
+       [
+        10,
+        10,
+        9,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 3,
+      "ziel": 2
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Dicht! Der Rumpf ist dicht. Pflanzen sind die besten Handwerker, die es gibt.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Ilka: Tobel als Steuermann an Bord bitten",
+     "folge": "s4_cliff",
+     "bonus": "steuermann"
+    },
+    {
+     "text": "Bosco: Tobel vorerst nur als Lotsen mitnehmen",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Nachtigall, ruhiges Wasser",
+   "hintergrund": "deck",
+   "zeilen": [
+    {
+     "sprecher": "Tobel",
+     "text": "Ich schulde euch mein Leben. Und das meiner Kinder. Was braucht ihr? Eine Karte? Einen Steuermann?",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Beides. Aber zuerst: Wer hat Euch gesagt, dass Ihr durch den Sturm fahrt?",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Tobel",
+     "text": "Das Kontor. Eine Depesche. Mit sehr höflicher Handschrift.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Kapitänin, wie bewundernswert. Ich gebe morgen Abend ein kleines Essen auf Aurum. Ihre Crew ist herzlich eingeladen. Ich bestehe darauf.",
+     "emotion": "neutral"
+    }
+   ],
+   "cliffhanger": "Eine Einladung mit Goldrand schwebt auf das Deck der Nachtigall. Der Konsul bittet zu Tisch. Wer so freundlich lädt, verbirgt etwas im Dessert."
+  }
+ ]
+}

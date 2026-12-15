@@ -1,0 +1,244 @@
+{
+ "id": "ep03",
+ "nummer": 3,
+ "titel": "Markt der tausend Lampen",
+ "spielprinzip": "Handel, Verhandlung",
+ "start": "s1_markt",
+ "naechste": "ep04",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "nachlass": {
+   "titel": "Stammkundenrabatt",
+   "text": "Quast hat euch einen kleinen Rabatt gewährt. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_markt",
+   "ort": "Markt der tausend Lampen, Hauptgasse",
+   "hintergrund": "markt",
+   "zeilen": [
+    {
+     "sprecher": "Odalys",
+     "text": "Laternen, Lampions, Leuchtkäfer in Gläsern! Ich glaube, ich bin verliebt.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Wir sind nicht zum Einkaufen hier. Der Frachter lädt hier um. Wir brauchen jemanden, der alles weiß.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Auf Märkten weiß immer eine Person alles. Meistens ist es die, die am lautesten behauptet, nichts zu wissen.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Quast",
+     "text": "Neue Gesichter! Ich bin Tove Quast, Marktmeisterin. Alles hat einen Preis. Auch meine Auskunft. Besonders meine Auskunft.",
+     "emotion": "froh"
+    }
+   ],
+   "folge": "s2_stand"
+  },
+  {
+   "id": "s2_stand",
+   "ort": "Markt der tausend Lampen, Quasts Stand",
+   "hintergrund": "markt",
+   "aufgabe": "Quast verrät nichts umsonst. Feilsche mit ihr und komm zum oberen Markt.",
+   "zeilen": [
+    {
+     "sprecher": "Quast",
+     "text": "Die Linsenlaterne? Zwölf Taler pro Brennstunde. Nein, ich rechne nicht nach. Ich fühle.",
+     "emotion": "froh"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_feilschen",
+     "typ": "feilschen",
+     "figur": "Bosco",
+     "titel": "Preis für die Linsenlaterne",
+     "hinweis": "Boscos Stimme ist Gold. Handle den Preis herunter, ohne die Händlerin zu verärgern.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "ware": "die alte Linsenlaterne",
+      "haendler": "Quast",
+      "grenze": 55,
+      "min": 10,
+      "max": 120,
+      "schritt": 5,
+      "runden": 5
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Gefeilscht wie ein alter Wind: erst heulen, dann säuseln.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_oberstadt",
+     "typ": "bruecke",
+     "figur": "Quirl",
+     "titel": "Weg zum oberen Markt",
+     "hinweis": "Die Treppe zum oberen Markt ist von Kisten versperrt. Quirl baut einen Steg über die Gasse.",
+     "pos": [
+      0.7,
+      0.55
+     ],
+     "parameter": {
+      "raster": [
+       "S..W...",
+       "#.W...#",
+       "#...W.Z",
+       "#..#..#"
+      ],
+      "buendel": 11
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Steg steht. Marktvolk applaudiert. Schwarm verlegen.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "folge": "s3_haus"
+  },
+  {
+   "id": "s3_haus",
+   "ort": "Markt der tausend Lampen, Haus der Lampenmacherin",
+   "hintergrund": "markt",
+   "aufgabe": "Tausche, was die Händlerin braucht, gegen das, was ihr braucht.",
+   "zeilen": [
+    {
+     "sprecher": "Quast",
+     "text": "Ihr wollt wissen, wohin Helions Kisten gehen? Ich will eine echte Sternenblüte. Und eine echte Karte. Keine Fälschung.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_bluete",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Sternenblüte ziehen",
+     "hinweis": "Zieh aus Odalys' Setzling in einer Schale eine Sternenblüte. Leite die Wurzeln zum Licht.",
+     "pos": [
+      0.28,
+      0.5
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        6,
+        10,
+        10
+       ],
+       [
+        10,
+        10,
+        9,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 2,
+      "ziel": 1
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Sie blüht! Nur kurz, aber sie blüht. Das ist ein Beginn.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_echt",
+     "typ": "auswahl",
+     "figur": "Ilka",
+     "titel": "Echte Karte",
+     "hinweis": "Quast zeigt vier Karten. Nur eine ist echt. Ilka erkennt Fälschungen an den Sternenströmungen.",
+     "pos": [
+      0.72,
+      0.5
+     ],
+     "parameter": {
+      "frage": "Welche Karte ist echt? Ilka weiß: Strömungen laufen im Gürtel immer im Uhrzeigersinn um die Inseln.",
+      "optionen": [
+       "Karte A: Strömung gegen den Uhrzeigersinn",
+       "Karte B: Strömung im Uhrzeigersinn, Inselnamen verblasst",
+       "Karte C: Strömung kreuzt sich selbst",
+       "Karte D: gar keine Strömung, nur Verzierungen"
+      ],
+      "loesung": 1
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Karte B. Alt, verblasst und ehrlich.",
+      "emotion": "entschlossen"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Quast ein faires Geschäft vorschlagen (Odalys)",
+     "folge": "s4_cliff",
+     "bonus": "nachlass"
+    },
+    {
+     "text": "Den vollen Preis zahlen und gehen (Ilka)",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Markt der tausend Lampen, Hinterhof",
+   "hintergrund": "markt",
+   "zeilen": [
+    {
+     "sprecher": "Quast",
+     "text": "Gut. Ein ehrlicher Handel. Hier die Auskunft: Der Frachter lädt seine Sammler bei Helion-Konsul Dunmores Annahmestelle ab. Und er schickt sie weiter in den Norden. Dorthin, wo das Eis die Lichter schluckt.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Eisgarten Nivalis. Dort hielt die letzte freie Leuchtfeuerwärterin ihr Gewächshaus.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Ysolt Brandt! Ich kenne ihre Schriften. Sie züchtet Pflanzen, die Licht speichern.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...kalt..."
+    }
+   ],
+   "cliffhanger": "Alle Lampen des Marktes flackern einmal und werden dunkler. Nur im Norden, weit hinter dem Eis, glimmt noch ein schwaches Licht: der Eisgarten Nivalis."
+  }
+ ]
+}

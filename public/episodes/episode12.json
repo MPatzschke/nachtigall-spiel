@@ -1,0 +1,291 @@
+{
+ "id": "ep12",
+ "nummer": 12,
+ "titel": "Das letzte Licht",
+ "spielprinzip": "Finale",
+ "start": "s1_konsul",
+ "naechste": null,
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "gnade": {
+   "titel": "Die ausgestreckte Hand",
+   "text": "Die Crew bietet Dunmore einen Ausweg an. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_konsul",
+   "ort": "Das Herz, Turmspitze",
+   "hintergrund": "herz",
+   "zeilen": [
+    {
+     "sprecher": "Dunmore",
+     "text": "Kapitänin Torvane. Sehen Sie, was ich gebaut habe. Wenn alle Lichter erlöschen, brennen nur noch meine. Dann gibt es keine Schiffbrüche mehr. Nur noch Bezahlung.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Sie nennen das Ordnung. Ich nenne es Dunkelheit mit Rechnung.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Wie unfreundlich. Und wie falsch. Aber wenn Sie wollen, gebe ich Ihnen eine Stunde. Entzünden Sie das Herz. Wenn es Ihnen gelingt, trete ich zurück.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...licht?"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Schwarm sagt: Wir schaffen das. Schwarm hat nachgezählt. Wir sind vier. Das reicht.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "folge": "s2_entzuendung"
+  },
+  {
+   "id": "s2_entzuendung",
+   "ort": "Das Herz, Entzündungskammer",
+   "hintergrund": "finale",
+   "aufgabe": "Halte die Helion-Wachsonden ab und treffe den Takt der Entzündung.",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Quirl hält die Sonden ab. Ich bringe den Takt. Bosco und Odalys bereiten den Turm vor.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_abwehr",
+     "typ": "schwarm",
+     "figur": "Quirl",
+     "titel": "Letzte Abwehr",
+     "hinweis": "Fange die Sonden und Trümmer ab, bis das Herz sich öffnet.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "schiffe": 3,
+      "dauer": 30,
+      "tempo": 1.3,
+      "huelle": 3
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Alle Sonden abgefangen. Schwarm hat keine Federn mehr, aber Mut.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_takt",
+     "typ": "takt",
+     "figur": "Ilka",
+     "titel": "Takt der Entzündung",
+     "hinweis": "Das Herz schlägt im Takt der Sterne. Triff den Leuchtbogen fünfmal.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "treffer": 5,
+      "tempo": 2.1,
+      "zone": 0.4
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Das Herz antwortet. Es schlägt wieder.",
+      "emotion": "entschlossen"
+     }
+    }
+   ],
+   "folge": "s3_turm"
+  },
+  {
+   "id": "s3_turm",
+   "ort": "Das Herz, Turm",
+   "hintergrund": "finale",
+   "aufgabe": "Sende das Signal an alle Türme und lenke das erste Licht durch die Linse in den Gürtel.",
+   "zeilen": [
+    {
+     "sprecher": "Bosco",
+     "text": "Ein Signal für zehntausend Türme. Ich habe ein ganzes Leben darauf gewartet, einmal so laut zu sein.",
+     "emotion": "froh"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_signal",
+     "typ": "chiffre",
+     "figur": "Bosco",
+     "titel": "Das letzte Signal",
+     "hinweis": "Das Signal ist der Spruch der ersten Wärter. Verschoben und rückwärts: Entschlüssele ihn und sende ihn.",
+     "pos": [
+      0.2,
+      0.55
+     ],
+     "parameter": {
+      "klartext": "LICHT FUER ALLE",
+      "verschiebung": 6,
+      "modus": "umkehr",
+      "hinweisText": "Die Wärter schrieben den Spruch immer von hinten."
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Gesendet. Zehntausend Türme hören es jetzt.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_samen",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Lichtranken im Turm",
+     "hinweis": "Die Lichtranken tragen das erste Licht in jeden Turm. Leite sie bis zur großen Wurzel.",
+     "pos": [
+      0.5,
+      0.35
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        10,
+        10,
+        12,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        3,
+        10,
+        10,
+        10,
+        10
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 0,
+      "ziel": 2
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Sie leuchten! Sie tragen das Licht weiter! Jetzt bitte, bitte, noch ein wenig Geduld.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_linse",
+     "typ": "linse",
+     "figur": "Ilka",
+     "titel": "Die große Linse",
+     "hinweis": "Richte die vier Ringe der großen Linse aus. Dann strömt das erste Licht in den Gürtel.",
+     "pos": [
+      0.82,
+      0.5
+     ],
+     "parameter": {
+      "ringe": 4,
+      "schritte": 7
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Die Linse steht. Das Licht geht an.",
+      "emotion": "entschlossen"
+     },
+     "voraussetzung": [
+      "r_abwehr",
+      "r_takt",
+      "r_signal",
+      "r_samen"
+     ],
+     "gesperrt_text": "Die Linse ist noch nicht bereit. Erst Abwehr, Takt, Signal und Lichtranken lösen."
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Odalys: Dunmore die Hand reichen",
+     "folge": "s4_ende",
+     "bonus": "gnade"
+    },
+    {
+     "text": "Ilka: Dunmore ziehen lassen, ohne ein Wort",
+     "folge": "s4_ende"
+    }
+   ]
+  },
+  {
+   "id": "s4_ende",
+   "ort": "Treibgürtel, Nachtigall unter Sternen",
+   "hintergrund": "finale",
+   "zeilen": [
+    {
+     "sprecher": "Dunmore",
+     "text": "Sie haben gewonnen. Wie ungelegen. Wir sehen uns, Kapitänin. Vielleicht an einem Tisch, vielleicht auf zwei verschiedenen Seiten.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Alle Türme brennen. Alle. Sogar Kaltmoor.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Und da ist etwas im Funk. Kein Rauschen. Eine Stimme. Ganz leise.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...danke..."
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Gern geschehen. Und: Willkommen. Bleib, solange du magst.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Meldung: Alle Lichter an. Alle Freunde an Bord. Schwarm rundum zufrieden.",
+     "emotion": "froh"
+    }
+   ],
+   "cliffhanger": "Auf Ilkas Karte erscheint ein letzter Punkt jenseits des Gürtels. Er blinkt, als würde jemand zurückwinken. Fortsetzung folgt."
+  }
+ ]
+}

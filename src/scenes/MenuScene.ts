@@ -63,7 +63,7 @@ export class MenuScene extends Phaser.Scene {
         .setInteractive({ useHandCursor: true }).on('pointerup', () => { if (!window.open(url, '_blank', 'noopener')) location.href = url; });
     });
     if (CONFIG.testBuild) {
-      this.add.text(W - 12, 12, 'TESTVERSION · Episode 1 spielbar · Stand wird lokal im Browser gespeichert', textStil(this, 0.018, F.messingHell, {
+      this.add.text(W - 12, 12, 'TESTVERSION · alle 12 Folgen spielbar · Stand wird lokal im Browser gespeichert', textStil(this, 0.018, F.messingHell, {
         backgroundColor: 'rgba(13,20,24,0.8)', padding: { x: 8, y: 4 }, align: 'right', wordWrap: { width: W * 0.6 }
       })).setOrigin(1, 0);
     }

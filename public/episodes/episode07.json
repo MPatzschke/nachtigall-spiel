@@ -1,0 +1,307 @@
+{
+ "id": "ep07",
+ "nummer": 7,
+ "titel": "Der Konsul lädt ein",
+ "spielprinzip": "Infiltration",
+ "start": "s1_aurum",
+ "naechste": "ep08",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "plauderei": {
+   "titel": "Gesprächsfaden",
+   "text": "Ilka hat Dunmore zum Reden gebracht und dabei etwas Nützliches erfahren. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_aurum",
+   "ort": "Nachtigall, Anflug auf Aurum",
+   "hintergrund": "deck",
+   "zeilen": [
+    {
+     "sprecher": "Odalys",
+     "text": "Ich habe noch nie ein Kleid getragen, das so viele Haken hatte. Warum haben Kleider so viele Haken?",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Weil Konsuln gern wollen, dass man ihnen beim Anziehen Zeit lässt, sich etwas auszudenken. Wir sind höflich, wir sind pünktlich, wir sind wachsam.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Die Einladung gilt für drei Personen. Wir sind vier. Das ist das Problem.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Schwarm schlägt vor: Schwarm kommt als Dekoration.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Das ist ausnahmsweise ein guter Vorschlag.",
+     "emotion": "froh"
+    }
+   ],
+   "folge": "s2_garten"
+  },
+  {
+   "id": "s2_garten",
+   "ort": "Villa Aurum, Gartenterrasse",
+   "hintergrund": "villa",
+   "aufgabe": "Fälsche eine vierte Einladung und lass Quirl unbemerkt durch den Garten schlüpfen.",
+   "zeilen": [
+    {
+     "sprecher": "Dunmore",
+     "text": "Willkommen auf Aurum. Es freut mich, dass Sie gekommen sind. Mein Haus ist Ihr Haus. Bis auf die Räume, die abgeschlossen sind.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_einladung",
+     "typ": "chiffre",
+     "figur": "Bosco",
+     "titel": "Vierte Einladung",
+     "hinweis": "Das Siegel des Kontors trägt einen verschlüsselten Namen. Fälsche ihn: Finde den Schlüssel, mit dem man QUIRL einträgt.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "klartext": "QUIRL",
+      "verschiebung": 7,
+      "modus": "caesar",
+      "hinweisText": "Der Name ist um sieben Stellen verschoben."
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Gefälscht ist ein hässliches Wort. Ich nenne es: großzügig interpretiert.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_garten",
+     "typ": "schleichen",
+     "figur": "Quirl",
+     "titel": "Gartenwachen",
+     "hinweis": "Quirl schlüpft durchs Gebüsch. Wachen sehen geradeaus. Dunkle Felder (Hecken) verbergen.",
+     "pos": [
+      0.72,
+      0.55
+     ],
+     "parameter": {
+      "raster": [
+       "S.D...#.",
+       ".#.#D.#.",
+       "...D...Z",
+       ".#.#.#D.",
+       "..D...#."
+      ],
+      "wachen": [
+       {
+        "pfad": [
+         [
+          0,
+          3
+         ],
+         [
+          0,
+          4
+         ]
+        ],
+        "reichweite": 3
+       },
+       {
+        "pfad": [
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          3,
+          2
+         ],
+         [
+          4,
+          2
+         ]
+        ],
+        "reichweite": 2
+       },
+       {
+        "pfad": [
+         [
+          3,
+          6
+         ]
+        ],
+        "reichweite": 3,
+        "start": 3
+       }
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Im Haus. Unentdeckt. Schwarm ist ein Dekorationsstück. Sehr stolz.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "folge": "s3_bibliothek"
+  },
+  {
+   "id": "s3_bibliothek",
+   "ort": "Villa Aurum, Bibliothek",
+   "hintergrund": "villa",
+   "aufgabe": "Finde ein passendes Gastgeschenk und öffne den Kartenschrank.",
+   "zeilen": [
+    {
+     "sprecher": "Dunmore",
+     "text": "Kapitänin, Ihre Gärtnerin soll mir ein Geschenk mitgebracht haben. Ich liebe Überraschungen. Solange sie nicht beißen.",
+     "emotion": "neutral"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_geschenk",
+     "typ": "auswahl",
+     "figur": "Odalys",
+     "titel": "Gastgeschenk",
+     "hinweis": "Welche Pflanze passt zu einem Gastgeber, der jede Unordnung hasst? Odalys weiß es.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "frage": "Welche Pflanze schenkt Odalys dem Konsul?",
+      "optionen": [
+       "Wuchernder Efeu, der alles überwächst",
+       "Ein Zwergbonsai, der sich nie verändert",
+       "Eine Schnappblume, die nach Fingern sucht",
+       "Einen Stachelkaktus ohne Topf"
+      ],
+      "loesung": 1
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Ein Bonsai. Gepflegt, höflich, unveränderlich. Er wird ihn lieben.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_kartenschrank",
+     "typ": "schloss",
+     "figur": "Ilka",
+     "titel": "Kartenschrank",
+     "hinweis": "Das Schloss des Kartenschranks zeigt vier Ziffern. Ilka liest die Hinweise des Konsuls.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "raeder": [
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      ],
+      "loesung": [
+       2,
+       4,
+       1,
+       3
+      ],
+      "hinweise": [
+       "Die Summe aller vier Ziffern ist 14.",
+       "Die erste Ziffer ist ungerade und kleiner als die zweite.",
+       "Die dritte Ziffer ist gerade und die kleinste von allen.",
+       "Die letzte Ziffer ist gerade und größer als die dritte."
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Offen. Ein Konsul, der Ziffern liebt und Geheimnisse kaum versteckt.",
+      "emotion": "entschlossen"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Ilka: Dunmore in ein Gespräch verwickeln",
+     "folge": "s4_cliff",
+     "bonus": "plauderei"
+    },
+    {
+     "text": "Bosco: Heimlich Karten abzeichnen",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Villa Aurum, Abschied",
+   "hintergrund": "villa",
+   "zeilen": [
+    {
+     "sprecher": "Dunmore",
+     "text": "Sie sind wirklich bemerkenswert. Vier Gäste bei drei Einladungen. Ich schätze Menschen, die Türen finden.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Sie wussten es die ganze Zeit.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Dunmore",
+     "text": "Natürlich. Aber ich wollte, dass Sie sehen, was Fortschritt ist. Sehen Sie auf die Rückseite Ihrer Tischkarte. Dort steht, wo ich bin. Wenn Sie mir folgen wollen. Rückwärts, versteht sich.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Der Mann lädt uns in seine Falle ein. Und serviert dazu Tee.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...rückwärts..."
+    }
+   ],
+   "cliffhanger": "Auf der Rückseite der Tischkarte ist eine Karte gezeichnet. Alle Pfeile zeigen in die falsche Richtung."
+  }
+ ]
+}

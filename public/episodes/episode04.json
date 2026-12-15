@@ -1,0 +1,310 @@
+{
+ "id": "ep04",
+ "nummer": 4,
+ "titel": "Gärten im Eis",
+ "spielprinzip": "Pflanzenrätsel",
+ "start": "s1_eis",
+ "naechste": "ep05",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "setzling": {
+   "titel": "Wintersaat",
+   "text": "Ysolt schenkt euch eine Handvoll Wintersaat. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_eis",
+   "ort": "Nachtigall, Anflug auf Nivalis",
+   "hintergrund": "eisgarten",
+   "zeilen": [
+    {
+     "sprecher": "Odalys",
+     "text": "Da! Das Glashaus. Noch ganz. Aber die Scheiben sind weiß vor Frost.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Temperatur: minus vierzig. Schwarm friert. Schwarm trotzdem mutig.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Das Eis wächst, weil das Licht fehlt. Ohne Licht kein Leben. Ohne Leben kein Garten.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Ysolt",
+     "text": "Wer da? Seid ihr vom Kontor? Nein? Dann kommt rein. Aber tretet nicht auf die Keimlinge.",
+     "emotion": "neutral"
+    }
+   ],
+   "folge": "s2_aussen"
+  },
+  {
+   "id": "s2_aussen",
+   "ort": "Eisgarten Nivalis, Außenhof",
+   "hintergrund": "eisgarten",
+   "aufgabe": "Tau das Haupttor auf und überbrücke die Eisspalte zum Gewächshaus.",
+   "zeilen": [
+    {
+     "sprecher": "Ysolt",
+     "text": "Das Tor ist festgefroren. Und die Spalte hat sich letzte Nacht geöffnet. Alles wegen des Lichts. Oder des Fehlens davon.",
+     "emotion": "besorgt"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_tor",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Gefrorenes Tor",
+     "hinweis": "Warme Wurzeln können das Eis lösen. Leite sie vom Setzling bis zum Torschloss.",
+     "pos": [
+      0.28,
+      0.5
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        10,
+        12,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        10,
+        10,
+        10
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 0,
+      "ziel": 1
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Das Eis hat nachgegeben. Pflanzen sind geduldiger, als man denkt.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_spalte",
+     "typ": "bruecke",
+     "figur": "Quirl",
+     "titel": "Eisspalte",
+     "hinweis": "Quirl formt einen Steg. Eisige Fallwinde tragen nicht.",
+     "pos": [
+      0.72,
+      0.52
+     ],
+     "parameter": {
+      "raster": [
+       "S...W..",
+       "#.W...#",
+       "#..#W.Z",
+       "#.W...#"
+      ],
+      "buendel": 9
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Steg steht. Schwarm hat Raureif auf den Flügeln. Sieht schön aus.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "folge": "s3_glashaus"
+  },
+  {
+   "id": "s3_glashaus",
+   "ort": "Eisgarten Nivalis, Gewächshaus",
+   "hintergrund": "eisgarten",
+   "aufgabe": "Rette die Lichtpflanzen: Richte den Spiegel aus, wecke die Eisglocken und züchte die Wintersaat.",
+   "zeilen": [
+    {
+     "sprecher": "Ysolt",
+     "text": "Meine Lichtranken speichern Licht wie Honig in der Wabe. Wenn Helion die Türme leert, leert es auch sie.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Odalys",
+     "text": "Dann ist das Licht nicht verloren, es wird nur woanders gesammelt. Pflanzen können es zurückgeben. Wenn man ihnen hilft.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_spiegel",
+     "typ": "linse",
+     "figur": "Ilka",
+     "titel": "Polarlicht-Spiegel",
+     "hinweis": "Richte die vier Spiegelringe so aus, dass das Polarlicht ins Gewächshaus fällt.",
+     "pos": [
+      0.2,
+      0.45
+     ],
+     "parameter": {
+      "ringe": 4,
+      "schritte": 6
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Das Nordlicht findet seinen Weg. Man muss ihm nur zeigen, wo die Tür ist.",
+      "emotion": "entschlossen"
+     }
+    },
+    {
+     "id": "r_glocken",
+     "typ": "code",
+     "figur": "Bosco",
+     "titel": "Eisglocken",
+     "hinweis": "Die Eisglocken wecken die schlafenden Ranken. Spiele ihre Melodie nach.",
+     "pos": [
+      0.5,
+      0.35
+     ],
+     "parameter": {
+      "lampen": 5,
+      "runden": [
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "Das Eis singt. Und es singt falsch. Nicht mehr.",
+      "emotion": "froh"
+     }
+    },
+    {
+     "id": "r_wintersaat",
+     "typ": "pflanze",
+     "figur": "Odalys",
+     "titel": "Wintersaat",
+     "hinweis": "Zieh die Wintersaat bis zum Lichtbecken. Das Beet ist verwinkelt.",
+     "pos": [
+      0.82,
+      0.5
+     ],
+     "parameter": {
+      "loesung": [
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        10,
+        10,
+        12,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        3,
+        10,
+        10
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "start": 2,
+      "ziel": 3
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Seht doch! Sie leuchten! Ganz schwach, aber sie leuchten!",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Odalys: Ysolt beim Verpflanzen helfen",
+     "folge": "s4_cliff",
+     "bonus": "setzling"
+    },
+    {
+     "text": "Ilka: Sofort die Sammler suchen",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Eisgarten Nivalis, Funkturm",
+   "hintergrund": "eisgarten",
+   "zeilen": [
+    {
+     "sprecher": "Ysolt",
+     "text": "Nehmt die Lichtranken mit. Wenn ihr die Türme wieder entzündet, geben sie euch Licht für den Rückweg.",
+     "emotion": "froh"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Moment. Mein Funk knistert. Ein Echo. Aus allen Richtungen auf einmal.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Von wo?",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Von überall. Und von lange her.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...hört..."
+    }
+   ],
+   "cliffhanger": "Aus dem Rauschen taucht eine Stimme auf, die vor Jahren verstummt sein müsste: der letzte Wärter von Kaltmoor. Sie wiederholt sich, wieder und wieder: das Funkecho."
+  }
+ ]
+}

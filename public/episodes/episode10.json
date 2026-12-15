@@ -1,0 +1,299 @@
+{
+ "id": "ep10",
+ "nummer": 10,
+ "titel": "Verrat auf der Brücke",
+ "spielprinzip": "Teamwechsel-Rätsel",
+ "start": "s1_nacht",
+ "naechste": "ep11",
+ "wertung": {
+  "hinweis_kostet": 1,
+  "fehler_pro_punkt": 4
+ },
+ "boni": {
+  "zuhoeren": {
+   "titel": "Ein offenes Ohr",
+   "text": "Odalys hat Tobel zuhören lassen. Er erzählt mehr, als er wollte. Ein Wertungspunkt wird erlassen.",
+   "erlass": 1
+  }
+ },
+ "szenen": [
+  {
+   "id": "s1_nacht",
+   "ort": "Nachtigall, mitten in der Nacht",
+   "hintergrund": "bruecke",
+   "zeilen": [
+    {
+     "sprecher": "Odalys",
+     "text": "Ich bin aufgewacht, weil die Sterne falsch standen. Nachts bewegen sich Sterne eigentlich nicht.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Das Ruderhaus ist verriegelt. Der Kurs ist verstellt. Und Tobel ist nicht in seiner Koje.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Bosco",
+     "text": "Ich habe ihm vertraut. Ich vertraue zu schnell. Das ist ein Berufsfehler.",
+     "emotion": "besorgt"
+    },
+    {
+     "sprecher": "Quirl",
+     "text": "Meldung: Fremdes Funkgerät im Ruderhaus. Schwarm hört mit.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Wir lösen das gemeinsam. Jeder an seinem Platz. Und wir wechseln, wenn es nötig ist.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "folge": "s2_ruderhaus"
+  },
+  {
+   "id": "s2_ruderhaus",
+   "ort": "Nachtigall, vor dem Ruderhaus",
+   "hintergrund": "bruecke",
+   "aufgabe": "Löse die Rätsel, die nur im Team gehen: Wechsle zur richtigen Figur, bevor du antwortest.",
+   "zeilen": [
+    {
+     "sprecher": "Ilka",
+     "text": "Regel: Wer das Problem versteht, löst es. Wer es nicht versteht, gibt weiter.",
+     "emotion": "entschlossen"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_kursteam",
+     "typ": "team",
+     "figur": "Ilka",
+     "titel": "Der verstellte Kurs",
+     "hinweis": "Drei Probleme, drei Fachleute. Wechsle oben zur richtigen Figur und antworte.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "schritte": [
+       {
+        "figur": "Ilka",
+        "aufgabe": "Der Kompass zeigt Nord, aber die Sterne sagen Süd. Was ist passiert?",
+        "optionen": [
+         "Der Kompass wurde heimlich verstellt",
+         "Die Sterne irren sich",
+         "Der Gürtel hat sich gedreht"
+        ],
+        "loesung": 0
+       },
+       {
+        "figur": "Bosco",
+        "aufgabe": "Im Ruderhaus liegt ein fremdes Funkgerät, das heimlich sendet. Was tut Bosco?",
+        "optionen": [
+         "Frequenz notieren und mithören",
+         "Ins All werfen",
+         "Lautstark einschalten"
+        ],
+        "loesung": 0
+       },
+       {
+        "figur": "Quirl",
+        "aufgabe": "Die Tür zum Kartenraum ist verriegelt. Was tut Quirl?",
+        "optionen": [
+         "Schwarm formt einen Schlüssel aus Käfern",
+         "Schwarm klopft höflich",
+         "Schwarm fliegt außen herum"
+        ],
+        "loesung": 0
+       }
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Ilka",
+      "text": "Der Kurs ist korrigiert. Aber wir haben noch nicht alle Antworten.",
+      "emotion": "entschlossen"
+     }
+    },
+    {
+     "id": "r_nachricht",
+     "typ": "chiffre",
+     "figur": "Bosco",
+     "titel": "Heimliche Nachricht",
+     "hinweis": "Tobels Funkgerät hat etwas gesendet. Verschoben und rückwärts: Entschlüssele es.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "klartext": "KURS AUF DAS HERZ",
+      "verschiebung": 4,
+      "modus": "umkehr",
+      "hinweisText": "Nicht Verrat aus Bosheit, sondern aus Not?"
+     },
+     "erfolg": {
+      "sprecher": "Bosco",
+      "text": "„Kurs auf das Herz.“ Er hat uns nicht verraten. Er hat uns dorthin gelotst.",
+      "emotion": "besorgt"
+     }
+    }
+   ],
+   "folge": "s3_kajuete"
+  },
+  {
+   "id": "s3_kajuete",
+   "ort": "Nachtigall, Kajüte",
+   "hintergrund": "bruecke",
+   "aufgabe": "Folge Tobel durch das Schiff und verhindere, dass er mehr sendet.",
+   "zeilen": [
+    {
+     "sprecher": "Tobel",
+     "text": "Ich wollte es euch sagen. Ich habe nur Angst gehabt. Das Kontor hält meine Boote. Meine Familie.",
+     "emotion": "besorgt"
+    }
+   ],
+   "raetsel": [
+    {
+     "id": "r_verfolgung",
+     "typ": "schleichen",
+     "figur": "Quirl",
+     "titel": "Verfolgung im Schiff",
+     "hinweis": "Quirl folgt Tobel unauffällig durch die Decks. Nicht in den Lichtkegel treten.",
+     "pos": [
+      0.25,
+      0.5
+     ],
+     "parameter": {
+      "raster": [
+       "S..D..",
+       ".#..#.",
+       "...D..",
+       ".#..#Z",
+       "..D..."
+      ],
+      "wachen": [
+       {
+        "pfad": [
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          3,
+          2
+         ]
+        ],
+        "reichweite": 2
+       },
+       {
+        "pfad": [
+         [
+          4,
+          5
+         ]
+        ],
+        "reichweite": 3,
+        "start": 3
+       }
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Quirl",
+      "text": "Tobel gefunden. Er sitzt allein. Er weint. Schwarm ist traurig.",
+      "emotion": "besorgt"
+     }
+    },
+    {
+     "id": "r_notfall",
+     "typ": "team",
+     "figur": "Odalys",
+     "titel": "Notfallplan",
+     "hinweis": "Ein kluger Plan braucht drei Stimmen. Wechsle zur richtigen Figur und antworte.",
+     "pos": [
+      0.75,
+      0.5
+     ],
+     "parameter": {
+      "schritte": [
+       {
+        "figur": "Odalys",
+        "aufgabe": "Tobels Tee riecht nach Baldrian. Was weiß die Gärtnerin?",
+        "optionen": [
+         "Baldrian macht nur müde, er wollte unauffällig sein",
+         "Das ist Gift",
+         "Das ist Pfefferminze"
+        ],
+        "loesung": 0
+       },
+       {
+        "figur": "Ilka",
+        "aufgabe": "Wir müssen zurück zur letzten bekannten Position. Welche Strömung?",
+        "optionen": [
+         "Die Rückströmung bei Nebelsaum",
+         "Gar keine",
+         "Die Hauptströmung"
+        ],
+        "loesung": 0
+       },
+       {
+        "figur": "Bosco",
+        "aufgabe": "Welches Signal ruft alle Leuchttürme des Gürtels an?",
+        "optionen": [
+         "Drei kurze, ein langer",
+         "Ein langer, drei kurze",
+         "Nur Rauschen"
+        ],
+        "loesung": 0
+       }
+      ]
+     },
+     "erfolg": {
+      "sprecher": "Odalys",
+      "text": "Der Plan steht. Wir tun etwas, das man selten tut: Wir hören zu.",
+      "emotion": "froh"
+     }
+    }
+   ],
+   "wahl": [
+    {
+     "text": "Odalys: Tobel in Ruhe anhören",
+     "folge": "s4_cliff",
+     "bonus": "zuhoeren"
+    },
+    {
+     "text": "Ilka: Tobel erst einmal in die Kajüte bringen",
+     "folge": "s4_cliff"
+    }
+   ]
+  },
+  {
+   "id": "s4_cliff",
+   "ort": "Nachtigall, Brücke",
+   "hintergrund": "bruecke",
+   "zeilen": [
+    {
+     "sprecher": "Tobel",
+     "text": "Dunmore hat mich gezwungen, euch zu folgen. Aber er hat vergessen, was ich bin: ein Lotse. Ich weiß, wie man den Gürtel liest.",
+     "emotion": "entschlossen"
+    },
+    {
+     "sprecher": "Ilka",
+     "text": "Dann zeig uns das Herz. Alle Karten führen dorthin. Keiner kommt zurück.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Tobel",
+     "text": "Weil es nicht zurückführt. Es führt in die Mitte. Ins erste Licht.",
+     "emotion": "neutral"
+    },
+    {
+     "sprecher": "Unbekannt",
+     "text": "...mitte..."
+    }
+   ],
+   "cliffhanger": "Am Horizont liegt ein Leuchtturm, der nicht auf der Karte steht. Er brennt nicht und ist größer als alle anderen: das Herz des Gürtels."
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+import { CONFIG } from './config';
 import { SaveManager } from './SaveManager';
 import { backend } from './BackendClient';
 import { PRODUKTE } from './Products';
@@ -23,7 +24,7 @@ export const Entitlements = {
   },
 
   paketGekauft(katalog: Katalog, ep: KatalogEintrag) {
-    if (ep.paket === 'gratis') return true;
+    if (ep.paket === 'gratis' || CONFIG.testBuild) return true; // Testversion: alles frei, keine Käufe
     const produkt = katalog.pakete[ep.paket]?.produkt;
     return !!produkt && this.besitzt(produkt);
   },

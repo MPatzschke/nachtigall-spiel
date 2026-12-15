@@ -325,9 +325,89 @@ export function spielfigurPlatzhalter(scene: Phaser.Scene, key: string, figur: s
 
 // ------------------------------------------------------------ Hintergründe
 
+
+interface Thema { innen: boolean; oben: string; mitte: string; unten: string; licht: string; deko: string }
+const THEMEN: Record<string, Thema> = {
+  frachter: { innen: true, oben: '#1a2024', mitte: '#222a2e', unten: '#14110e', licht: '#d9a441', deko: 'rohre' },
+  markt: { innen: false, oben: '#1c1530', mitte: '#4a2d3a', unten: '#2a1c14', licht: '#ffcf70', deko: 'lampen' },
+  eisgarten: { innen: false, oben: '#0a1a2a', mitte: '#2b5670', unten: '#9fc5d0', licht: '#bfe8f0', deko: 'eis' },
+  funkraum: { innen: true, oben: '#10181c', mitte: '#18262b', unten: '#0b0f11', licht: '#7fe0b0', deko: 'pult' },
+  sturm: { innen: false, oben: '#120a1e', mitte: '#2c2040', unten: '#0a0810', licht: '#c8b8ff', deko: 'sturm' },
+  villa: { innen: true, oben: '#26201c', mitte: '#3a2e26', unten: '#1a1410', licht: '#f3d48a', deko: 'villa' },
+  karte: { innen: true, oben: '#2a2418', mitte: '#3a3020', unten: '#1c160c', licht: '#efe2c4', deko: 'karte' },
+  werft: { innen: false, oben: '#06080c', mitte: '#161c24', unten: '#0a0c10', licht: '#e07a4a', deko: 'werft' },
+  bruecke: { innen: true, oben: '#14202a', mitte: '#1b2e3a', unten: '#0e0d0a', licht: '#d9a441', deko: 'bruecke' },
+  herz: { innen: false, oben: '#050a10', mitte: '#103040', unten: '#050a10', licht: '#8fe8ff', deko: 'kristalle' },
+  finale: { innen: false, oben: '#050810', mitte: '#1c2a44', unten: '#3a3020', licht: '#ffe2a0', deko: 'lichterkette' }
+};
+
+function themaZeichnen(ctx: Ctx, w: number, h: number, art: string, t: Thema) {
+  const r = rng(art.length * 31 + art.charCodeAt(0));
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, t.oben); g.addColorStop(0.6, t.mitte); g.addColorStop(1, t.unten);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  if (!t.innen) sterne(ctx, w, h * 0.7, 500, art.length);
+  const glut = (x: number, y: number, rad: number, a = 0.8) => {
+    const q = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    q.addColorStop(0, t.licht + Math.round(a * 255).toString(16).padStart(2, '0')); q.addColorStop(1, t.licht + '00');
+    ctx.fillStyle = q; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  };
+  switch (t.deko) {
+    case 'rohre':
+      for (let i = 0; i < 5; i++) { ctx.fillStyle = `rgba(90,100,104,${0.3 + r() * 0.2})`; ctx.fillRect(0, h * (0.08 + i * 0.13), w, 14 + r() * 14); }
+      for (let i = 0; i < 9; i++) { ctx.fillStyle = '#0c0f10'; ctx.fillRect(w * (0.05 + i * 0.11), h * 0.05, 40, h * 0.65); }
+      for (let i = 0; i < 6; i++) { ctx.fillStyle = '#4a3a24'; ctx.fillRect(w * (0.1 + r() * 0.8), h * (0.5 + r() * 0.15), 90 + r() * 60, 70); }
+      glut(w * 0.5, h * 0.12, 260, 0.35); break;
+    case 'lampen':
+      for (let n = 0; n < 4; n++) {
+        ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.moveTo(0, h * (0.12 + n * 0.1)); ctx.quadraticCurveTo(w / 2, h * (0.28 + n * 0.1), w, h * (0.12 + n * 0.1)); ctx.stroke();
+        for (let i = 0; i < 16; i++) { const tt = i / 15; glut(tt * w, h * (0.12 + n * 0.1) + Math.sin(tt * Math.PI) * h * 0.1, 36 + r() * 20, 0.9); }
+      }
+      for (let i = 0; i < 6; i++) { ctx.fillStyle = '#1a120e'; ctx.fillRect(w * (0.05 + i * 0.16), h * 0.55, w * 0.12, h * 0.2); ctx.fillStyle = 'rgba(255,190,100,.5)'; ctx.fillRect(w * (0.06 + i * 0.16), h * 0.58, w * 0.1, h * 0.04); }
+      break;
+    case 'eis':
+      for (let i = 0; i < 22; i++) { const x = r() * w, hh = h * (0.15 + r() * 0.35); ctx.fillStyle = `rgba(190,232,240,${0.1 + r() * 0.25})`; ctx.beginPath(); ctx.moveTo(x - 20 - r() * 30, h * 0.8); ctx.lineTo(x, h * 0.8 - hh); ctx.lineTo(x + 20 + r() * 30, h * 0.8); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(190,232,240,.5)'; ctx.lineWidth = 3; ctx.strokeRect(w * 0.1, h * 0.2, w * 0.35, h * 0.55); ctx.strokeRect(w * 0.55, h * 0.25, w * 0.35, h * 0.5);
+      ctx.fillStyle = 'rgba(120,170,90,.55)'; for (let i = 0; i < 12; i++) ctx.fillRect(w * (0.12 + i * 0.07), h * 0.7 - r() * 60, 8, 40 + r() * 60);
+      break;
+    case 'pult':
+      for (let i = 0; i < 4; i++) { ctx.fillStyle = '#10181b'; ctx.fillRect(w * (0.05 + i * 0.24), h * 0.2, w * 0.2, h * 0.5); for (let j = 0; j < 12; j++) glut(w * (0.08 + i * 0.24 + (j % 4) * 0.045), h * (0.26 + Math.floor(j / 4) * 0.12), 16, 0.9); }
+      break;
+    case 'sturm':
+      for (let i = 0; i < 90; i++) { ctx.strokeStyle = `rgba(200,184,255,${r() * 0.15})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(r() * w, r() * h); ctx.lineTo(r() * w, r() * h); ctx.stroke(); }
+      ctx.strokeStyle = t.licht; ctx.lineWidth = 3; ctx.beginPath(); let bx = w * 0.7, by = 0; ctx.moveTo(bx, by); while (by < h * 0.6) { bx += (r() - 0.5) * 120; by += 50 + r() * 40; ctx.lineTo(bx, by); } ctx.stroke(); glut(w * 0.7, h * 0.25, 300, 0.25);
+      for (let i = 0; i < 12; i++) felsen(ctx, r() * w, h * (0.4 + r() * 0.4), 30 + r() * 30, 12 + r() * 12, i + 20);
+      break;
+    case 'villa':
+      for (let i = 0; i < 4; i++) { ctx.fillStyle = '#0a1018'; ctx.fillRect(w * (0.08 + i * 0.23), h * 0.1, w * 0.12, h * 0.55); sterne(ctx, w, h, 80, i); ctx.fillStyle = 'rgba(243,212,138,.2)'; ctx.fillRect(w * (0.075 + i * 0.23), h * 0.08, 10, h * 0.6); }
+      for (let i = 0; i < 3; i++) glut(w * (0.25 + i * 0.25), h * 0.1, 110, 0.7);
+      ctx.fillStyle = '#4a1c20'; ctx.fillRect(0, h * 0.74, w, h * 0.26); break;
+    case 'karte':
+      ctx.strokeStyle = 'rgba(239,226,196,.18)'; for (let i = 0; i < 40; i++) { ctx.beginPath(); ctx.arc(w * r(), h * r(), 60 + r() * 200, 0, 6.3); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, h * 0.7, w, h * 0.3); glut(w * 0.5, h * 0.4, 400, 0.15); break;
+    case 'werft':
+      for (let i = 0; i < 5; i++) { ctx.fillStyle = '#080a0e'; ctx.beginPath(); const x = w * (0.1 + i * 0.2); ctx.moveTo(x - 90, h * 0.65); ctx.lineTo(x, h * (0.2 + r() * 0.2)); ctx.lineTo(x + 90, h * 0.65); ctx.fill(); }
+      for (let i = 0; i < 30; i++) glut(r() * w, h * (0.5 + r() * 0.2), 14, 0.9);
+      ctx.fillStyle = '#0a0c10'; ctx.fillRect(0, h * 0.72, w, h * 0.28); break;
+    case 'bruecke':
+      ctx.fillStyle = '#050a10'; ctx.fillRect(w * 0.1, h * 0.08, w * 0.8, h * 0.42); sterne(ctx, w, h * 0.5, 300, 4);
+      ctx.strokeStyle = '#2a1d0f'; ctx.lineWidth = 12; ctx.strokeRect(w * 0.1, h * 0.08, w * 0.8, h * 0.42);
+      ctx.fillStyle = '#2b1e14'; ctx.fillRect(w * 0.3, h * 0.55, w * 0.4, h * 0.14); glut(w * 0.5, h * 0.58, 160, 0.5); break;
+    case 'kristalle':
+      for (let i = 0; i < 28; i++) { const x = r() * w, hh = h * (0.1 + r() * 0.4); ctx.fillStyle = `rgba(143,232,255,${0.12 + r() * 0.3})`; ctx.beginPath(); ctx.moveTo(x - 16, h); ctx.lineTo(x, h - hh); ctx.lineTo(x + 16, h); ctx.fill(); if (i % 4 === 0) glut(x, h - hh, 70, 0.4); }
+      glut(w / 2, h * 0.42, 260, 0.6); break;
+    case 'lichterkette':
+      for (let i = 0; i < 16; i++) { const t2 = i / 15; const x = t2 * w, y = h * (0.62 - Math.sin(t2 * Math.PI) * 0.22); felsen(ctx, x, y, 44, 16, i + 7); leuchtturm(ctx, x, y - 10, 1.1, true); }
+      break;
+  }
+  pinsel(ctx, w, h, '#000000', 120, art.length * 7, 0.04);
+  vignette(ctx, w, h, 0.7);
+}
+
 export function hintergrundPlatzhalter(scene: Phaser.Scene, key: string, art: string, w = 1600, h = 900) {
   const { tex, ctx } = canvas(scene, key, w, h);
   const himmel = ctx.createLinearGradient(0, 0, 0, h);
+  if (THEMEN[art]) { themaZeichnen(ctx, w, h, art, THEMEN[art]); tex.refresh(); return; }
 
   if (art === 'halle' || art === 'turmspitze') {
     himmel.addColorStop(0, '#1a2328');

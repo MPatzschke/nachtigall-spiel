@@ -3,8 +3,8 @@
 Browserspiel in Episoden im Stil einer Retro-Space-Opera der 1940er. TypeScript, Vite, Phaser 3.
 Läuft auf Handy (Hoch- und Querformat) und Desktop. Spielstand in `localStorage`, Backend optional.
 
-**Stand:** spielbarer Prototyp mit Episode 1 (Erkundung, 4 Rätsel, eine Wahl mit Bonus, Sterne, Cliffhanger).
-Episoden 2–12 stehen im Katalog und erscheinen als „in Arbeit“, bis ihre JSON-Datei vorhanden ist.
+**Stand:** alle 12 Episoden sind spielbar (je 4 Szenen, Rätsel für jede Figur, eine Wahl mit Bonus, Sterne, Cliffhanger),
+mit 14 Rätseltypen. Grafik und Ton sind Platzhalter.
 
 **Testen mit anderen:** siehe [TESTEN.md](TESTEN.md). Standardmäßig baut das Projekt eine Testversion ohne Shop
 (`VITE_TEST_BUILD=0` schaltet den Shop wieder ein).

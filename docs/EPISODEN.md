@@ -34,6 +34,14 @@ und kursiv gesetzt.
 | `linse` | Ilka | `ringe`, `schritte` |
 | `auswahl` | alle | `frage`, `optionen[]`, `loesung` (Index) |
 | `reihenfolge` | alle | `frage`, `elemente[]` (richtige Reihenfolge) |
+| `schleichen` | Quirl | `raster` (`# . D S Z`, D = Schatten), `wachen[]` (`pfad`, `reichweite`, bei Drehwache `start` 0–3). Lösbarkeit prüfen: `findeWeg` in `schleichenLogik.ts` |
+| `feilschen` | Bosco | `ware`, `haendler`, `grenze` (geheimer Mindestpreis), `min`, `max`, `schritt`, `runden` |
+| `chiffre` | Bosco | `klartext` (A–Z, Leerzeichen), `verschiebung`, `modus` (`caesar` oder `umkehr`), `hinweisText` |
+| `schwarm` | Quirl | `schiffe`, `dauer` (s), `tempo`, `huelle` |
+| `karte` | Ilka | `knoten[]` (`id`, `name`, `x`, `y` 0–1), `kanten` (`[von, nach]`), `start`, `ziel`, `rueckwaerts` |
+| `takt` | alle | `treffer`, `tempo`, `zone`, `beschleunigung` |
+| `team` | alle | `schritte[]` (`figur`, `aufgabe`, `optionen[]`, `loesung`): Figurwechsel im Rätsel |
+| `schloss` | alle | `raeder[][]` (Symbole), `loesung[]` (Indizes), `hinweise[]` |
 
 ## Stilregeln (werden vom Prüfskript gemeldet)
 

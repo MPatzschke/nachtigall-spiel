@@ -23,7 +23,7 @@ export const schleichen: PuzzleFabrik = (k) => {
     g.clear();
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
       const x = ox + c * zelle, y = oy + r * zelle, ch = raster[r][c];
-      g.fillStyle(ch === '#' ? 0x2a3338 : ch === 'D' ? 0x0a0e10 : 0x3b3a34, 1).fillRect(x + 1, y + 1, zelle - 2, zelle - 2);
+      g.fillStyle(ch === '#' ? 0x56666f : ch === 'D' ? 0x0a0e10 : 0x2c2a26, 1).fillRect(x + 1, y + 1, zelle - 2, zelle - 2);
       if (ch === 'Z') g.fillStyle(CONFIG.farben.messing, 0.9).fillRect(x + zelle * 0.25, y + zelle * 0.25, zelle * 0.5, zelle * 0.5);
       if (ch === 'S') g.lineStyle(2, 0x7fa7a3, 0.8).strokeRect(x + 4, y + 4, zelle - 8, zelle - 8);
     }

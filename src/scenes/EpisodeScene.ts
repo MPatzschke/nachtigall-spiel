@@ -113,6 +113,9 @@ export class EpisodeScene extends Phaser.Scene {
   private zeigeWahl() {
     const W = this.scale.width, H = this.scale.height;
     const wahl = this.szene.wahl!;
+    this.ebene.removeAll(true);
+    this.spieler = undefined;
+    this.crewKnoepfe.clear();
     const bw = Math.min(W * 0.86, 720);
     const hoehe = 100 + wahl.length * 80;
     const r = rahmen(this, W / 2 - bw / 2, H * 0.45 - hoehe / 2, bw, hoehe);

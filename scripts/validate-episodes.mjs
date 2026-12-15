@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 const dir = 'public/episodes/';
 const kat = JSON.parse(readFileSync(dir + 'index.json', 'utf8'));
-const typen = ['bruecke', 'pflanze', 'code', 'linse', 'auswahl', 'reihenfolge', 'schleichen', 'feilschen', 'chiffre', 'schwarm', 'karte', 'takt', 'team', 'schloss'];
+const typen = ['bruecke', 'pflanze', 'code', 'linse', 'auswahl', 'reihenfolge', 'schleichen', 'feilschen', 'chiffre', 'schwarm', 'karte', 'takt', 'team', 'schloss', 'kartenwahl'];
 const crew = { Ilka: 'Ilka', Bosco: 'Bosco', Quirl: 'Quirl', Odalys: 'Odalys' };
 let fehlerGesamt = 0;
 for (const e of kat.episoden) {

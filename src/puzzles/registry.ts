@@ -11,6 +11,7 @@ import { karte } from './Karte';
 import { takt } from './Takt';
 import { team } from './Team';
 import { schloss } from './Schloss';
+import { kartenwahl } from './Kartenwahl';
 import type { PuzzleFabrik } from './types';
 
 /**
@@ -31,7 +32,8 @@ export const PUZZLES: Record<string, PuzzleFabrik> = {
   karte,
   takt,
   team,
-  schloss
+  schloss,
+  kartenwahl
 };
 
 /** Zuordnung Figur -> zuständige Kernfähigkeit (für Hinweise im Spiel). */

@@ -42,6 +42,7 @@ und kursiv gesetzt.
 | `takt` | alle | `treffer`, `tempo`, `zone`, `beschleunigung` |
 | `team` | alle | `schritte[]` (`figur`, `aufgabe`, `optionen[]`, `loesung`): Figurwechsel im Rätsel |
 | `schloss` | alle | `raeder[][]` (Symbole), `loesung[]` (Indizes), `hinweise[]` |
+| `kartenwahl` | alle | `frage`, `karten[]` (`name`, `stroemung`: uhrzeiger/gegen/kreuz/keine, `verblasst`), `loesung` (Index): gezeichnete Karten zum Antippen |
 
 ## Stilregeln (werden vom Prüfskript gemeldet)
 

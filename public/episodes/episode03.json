@@ -176,21 +176,34 @@
     },
     {
      "id": "r_echt",
-     "typ": "auswahl",
+     "typ": "kartenwahl",
      "figur": "Ilka",
      "titel": "Echte Karte",
-     "hinweis": "Quast zeigt vier Karten. Nur eine ist echt. Ilka erkennt Fälschungen an den Sternenströmungen.",
+     "hinweis": "Quast zeigt vier Karten. Nur eine ist echt. Ilka erkennt Fälschungen an den Sternenströmungen: Im Gürtel laufen sie immer im Uhrzeigersinn um die Inseln.",
      "pos": [
       0.72,
       0.5
      ],
      "parameter": {
-      "frage": "Welche Karte ist echt? Ilka weiß: Strömungen laufen im Gürtel immer im Uhrzeigersinn um die Inseln.",
-      "optionen": [
-       "Karte A: Strömung gegen den Uhrzeigersinn",
-       "Karte B: Strömung im Uhrzeigersinn, Inselnamen verblasst",
-       "Karte C: Strömung kreuzt sich selbst",
-       "Karte D: gar keine Strömung, nur Verzierungen"
+      "frage": "Welche Karte ist echt? Achte auf die Pfeile um die Inseln.",
+      "karten": [
+       {
+        "name": "Karte A",
+        "stroemung": "gegen"
+       },
+       {
+        "name": "Karte B (Inselnamen verblasst)",
+        "stroemung": "uhrzeiger",
+        "verblasst": true
+       },
+       {
+        "name": "Karte C",
+        "stroemung": "kreuz"
+       },
+       {
+        "name": "Karte D",
+        "stroemung": "keine"
+       }
       ],
       "loesung": 1
      },
